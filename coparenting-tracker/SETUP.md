@@ -5,6 +5,8 @@ A transparent co-parenting tracker for both parents:
 - **Poo log** — one tap on open, with time-since-last front and center
 - **Custody calendar** — month view showing whose day it is, plus poo markers
 - **Requests** — swaps, supplies, pickups, with acknowledge/done statuses
+- **Growth** — height and weight log with trend charts, CDC percentiles
+  for boys, and projections for the next two birthdays
 - **History** — a permanent, append-only feed of everything both parents do
 
 ## Design principles (read this first)
@@ -28,7 +30,8 @@ alongside this.
 
 ## Files
 
-- `index.html` → the whole app (works on phones; Material 3 design)
+- `index.html` → the whole app (works on phones; dinosaur theme, light and dark)
+- `icon-180.png`, `icon-192.png` → home screen and browser tab icons
 - `SETUP.md`   → this guide
 
 ## Demo mode vs live mode
@@ -120,21 +123,6 @@ In **Realtime Database → Rules**, paste:
           }
         }
       }
-    },
-    "photos": {
-      ".read": "auth != null && root.child('coparenting').child('members').child(auth.uid).exists()",
-      "$id": {
-        ".write": "auth != null && !data.exists() && newData.child('by').val() === root.child('coparenting').child('members').child(auth.uid).child('role').val()",
-        "removed": {
-          ".write": "auth != null && !data.exists() && newData.child('by').val() === root.child('coparenting').child('members').child(auth.uid).child('role').val()"
-        }
-      }
-    },
-    "photofull": {
-      ".read": "auth != null && root.child('coparenting').child('members').child(auth.uid).exists()",
-      "$id": {
-        ".write": "auth != null && !data.exists() && root.child('coparenting').child('members').child(auth.uid).exists()"
-      }
     }
   }
 }
@@ -155,11 +143,9 @@ What this enforces, for **everyone** including the person who set it up:
   immutable.
 - Each side (Mom/Dad) can be claimed by exactly one account, once, and
   an account can't claim a side as someone else.
-- Photos are create-once and attributed like everything else; a photo
-  can be flagged once (hiding it from the grid, with a History entry)
-  but never edited or deleted. Images are compressed on-device
-  (~200 KB full size, ~25 KB thumbnails) and stored in the database
-  under `photos`/`photofull`; full images load only when opened.
+- Height and weight entries are history events of type `growth`, so the
+  `events` rule already makes them permanent and attributed. Flagging one
+  as a mistake adds a second event that points at it.
 
 ## Step 5 — Deploy
 
@@ -172,7 +158,8 @@ Any static host works:
 
 Send the URL to the other parent. On first open, each of you creates an
 account (email + password) and claims your side of the record — permanently.
-Names are editable in Settings ⚙️, along with your son's name; every entry
+Names are editable in Settings ⚙️, along with your son's name and birthday
+(the birthday is what turns on growth percentiles); every entry
 is labeled with the name of the account that made it.
 
 ## Step 6 — Add to home screen

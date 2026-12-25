@@ -4,7 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Shared Care Log</title>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#C4ECF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14233D" media="(prefers-color-scheme: dark)">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -23,72 +27,103 @@
 </script>
 
 <style>
-/* ═══ Material 3 design tokens ═══ */
+/* ═══ Dino theme tokens (day jungle / night jungle) ═══ */
 :root {
   color-scheme: light dark;
-  /* Light — M3 green-based scheme */
-  --primary:            #406836;
+  --primary:            #B8401A;
   --on-primary:         #FFFFFF;
-  --primary-container:  #C0EFAF;
-  --on-primary-container:#002204;
-  --secondary:          #54634D;
-  --secondary-container:#D7E8CD;
-  --on-secondary-container:#121F0E;
-  --tertiary:           #386569;
-  --tertiary-container: #BCEBEF;
-  --on-tertiary-container:#002022;
+  --secondary-container:#D3EBC4;
+  --on-secondary-container:#14300F;
+  --adrian:             #FFE08A;
+  --on-adrian:          #3A2A00;
+  /* Each parent keeps one color and one dinosaur everywhere in the app */
+  --mom:                #BFE8A9;
+  --on-mom:             #0E2A06;
+  --mom-line:           #3F7F2C;
+  --dad:                #AEDDF5;
+  --on-dad:             #05283A;
+  --dad-line:           #1F6E9C;
   --error:              #BA1A1A;
-  --on-error:           #FFFFFF;
   --error-container:    #FFDAD6;
   --on-error-container: #410002;
-  --surface:            #F8FAF0;
-  --surface-dim:        #D8DACF;
-  --on-surface:         #191D16;
-  --on-surface-variant: #43483E;
+  --surface:            #F4F9EC;
+  --on-surface:         #17231A;
+  --on-surface-variant: #445145;
   --surface-container-lowest:#FFFFFF;
-  --surface-container-low:#F2F4E9;
-  --surface-container:  #ECEEE3;
-  --surface-container-high:#E6E9DE;
-  --surface-container-highest:#E0E3D8;
-  --outline:            #73796C;
-  --outline-variant:    #C3C8BB;
-  --inverse-surface:    #2E312B;
-  --inverse-on-surface: #EFF2E7;
-  --scrim:              rgba(0,0,0,.42);
-  --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.12);
-  --shadow-2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.12);
+  --surface-container-low:#FFFFFF;
+  --surface-container:  #E9F2DE;
+  --surface-container-high:#F0F6E7;
+  --surface-container-highest:#DFEBD2;
+  --outline:            #6F7D6E;
+  --outline-variant:    #C9D6BF;
+  --inverse-surface:    #24332A;
+  --inverse-on-surface: #EEF6E8;
+  --scrim:              rgba(8,24,18,.5);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.25), 0 1px 3px 1px rgba(0,0,0,.1);
+  --shadow-2: 0 1px 2px rgba(0,0,0,.25), 0 2px 6px 2px rgba(0,0,0,.12);
   --shadow-3: 0 4px 8px 3px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.3);
+  /* Scene */
+  --sky:        #C4ECF6;
+  --sky-low:    #FFF0C4;
+  --on-sky:     #0F3540;
+  --orb:        #FFD15C;
+  --star:       transparent;
+  --volcano:    #B9A6A0;
+  --volcano-shade:#A38F8A;
+  --lava:       #F2784B;
+  --hill-far:   #A9DBBB;
+  --hill-mid:   #74BE80;
+  --ground:     #3C8B4B;
+  --leaf:       #2F7440;
+  --dino:       #F2784B;
+  --dino-shade: #D65C30;
+  --dino-belly: #FFD3A3;
+  --dino-ink:   #3B1608;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary:            #A5D395;
-    --on-primary:         #11380A;
-    --primary-container:  #285020;
-    --on-primary-container:#C0EFAF;
-    --secondary:          #BBCBB0;
-    --secondary-container:#3D4B36;
-    --on-secondary-container:#D7E8CD;
-    --tertiary:           #A0CFD3;
-    --tertiary-container: #1E4D51;
-    --on-tertiary-container:#BCEBEF;
+    --primary:            #FF9B6E;
+    --on-primary:         #3A1200;
+    --secondary-container:#2C4A33;
+    --on-secondary-container:#D0ECC6;
+    --adrian:             #5C4700;
+    --on-adrian:          #FFE59A;
+    --mom:                #2C5A28;
+    --on-mom:             #CDF2BC;
+    --mom-line:           #9BD784;
+    --dad:                #17486A;
+    --on-dad:             #C6E7FB;
+    --dad-line:           #8CCBF0;
     --error:              #FFB4AB;
-    --on-error:           #690005;
     --error-container:    #93000A;
     --on-error-container: #FFDAD6;
-    --surface:            #11140E;
-    --surface-dim:        #11140E;
-    --on-surface:         #E1E4D8;
-    --on-surface-variant: #C3C8BB;
-    --surface-container-lowest:#0C0F09;
-    --surface-container-low:#191D16;
-    --surface-container:  #1D211A;
-    --surface-container-high:#282B24;
-    --surface-container-highest:#33362E;
-    --outline:            #8D9286;
-    --outline-variant:    #43483E;
-    --inverse-surface:    #E1E4D8;
-    --inverse-on-surface: #2E312B;
-    --scrim:              rgba(0,0,0,.6);
+    --surface:            #0C1713;
+    --on-surface:         #E2ECDF;
+    --on-surface-variant: #B7C6B6;
+    --surface-container-lowest:#08110E;
+    --surface-container-low:#14231C;
+    --surface-container:  #14231C;
+    --surface-container-high:#1B2D25;
+    --surface-container-highest:#264034;
+    --outline:            #869686;
+    --outline-variant:    #2F453A;
+    --inverse-surface:    #E2ECDF;
+    --inverse-on-surface: #1C2B23;
+    --scrim:              rgba(0,0,0,.65);
+    --sky:        #14233D;
+    --sky-low:    #2C5A70;
+    --on-sky:     #EAF5F6;
+    --orb:        #F7E7B0;
+    --star:       #EAF5F6;
+    --volcano:    #35405A;
+    --volcano-shade:#2B3550;
+    --hill-far:   #22545A;
+    --hill-mid:   #1D5B48;
+    --ground:     #13402F;
+    --leaf:       #0E3225;
+    --dino:       #F08A5D;
+    --dino-shade: #CC6A40;
+    --dino-belly: #FBD0A6;
   }
 }
 
@@ -96,7 +131,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: "Roboto", system-ui, sans-serif;
+  font: 400 1rem/1.45 "Nunito", system-ui, sans-serif;
   background: var(--surface);
   color: var(--on-surface);
   min-height: 100dvh;
@@ -104,29 +139,31 @@ body {
 }
 [hidden] { display: none !important; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 input, textarea, select { font-family: inherit; font-size: 1rem; color: inherit; }
-h1,h2,h3 { font-family: "Google Sans", "Roboto", sans-serif; font-weight: 500; margin: 0; }
+h1,h2,h3,.disp { font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 600; margin: 0; }
 
 .mi { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
 .mi.sm { width: 20px; height: 20px; }
+.dino-ic { width: 30px; height: 20px; fill: currentColor; flex-shrink: 0; }
 
 /* ═══ Top app bar ═══ */
 .top-bar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 4px;
   padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px;
-  background: var(--surface);
+  background: var(--sky); color: var(--on-sky);
 }
 .top-bar .title-wrap { flex: 1; min-width: 0; }
-.top-bar h1 { font-size: 1.375rem; font-weight: 500; line-height: 1.3; }
-.top-bar .subtitle { font-size: .75rem; color: var(--on-surface-variant); }
+.top-bar h1 { font-size: 1.5rem; line-height: 1.2; }
+.top-bar .subtitle { font-size: .8125rem; opacity: .85; }
+.top-bar .icon-btn { color: inherit; }
 .mode-badge {
-  font-size: .6875rem; font-weight: 500; letter-spacing: .03em;
-  padding: 3px 10px; border-radius: 8px; margin-right: 4px;
-  border: 1px solid var(--outline-variant); color: var(--on-surface-variant);
-  white-space: nowrap;
+  font-size: .75rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 99px; margin-right: 4px;
+  border: 1.5px solid currentColor; white-space: nowrap;
 }
-.mode-badge.live { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+.mode-badge.live { background: var(--ground); color: #fff; border-color: transparent; }
 
 /* ═══ Icon button ═══ */
 .icon-btn {
@@ -135,129 +172,163 @@ h1,h2,h3 { font-family: "Google Sans", "Roboto", sans-serif; font-weight: 500; m
   color: var(--on-surface-variant); transition: background .15s;
   flex-shrink: 0;
 }
-.icon-btn:hover, .icon-btn:focus-visible { background: color-mix(in srgb, var(--on-surface-variant) 10%, transparent); }
-.icon-btn:active { background: color-mix(in srgb, var(--on-surface-variant) 16%, transparent); }
+.icon-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.icon-btn:active { background: color-mix(in srgb, currentColor 16%, transparent); }
 
 /* ═══ Layout ═══ */
-.view { max-width: 640px; margin: 0 auto; padding: 4px 16px 24px; }
+.view { max-width: 640px; margin: 0 auto; padding: 16px 16px 24px; }
+#view-home { padding-top: 0; }
+
+/* ═══ Home scene ═══ */
+.scene {
+  --art: clamp(250px, 62.5vw, 400px);
+  position: relative; margin: 0 -16px 16px; overflow: hidden;
+  background: linear-gradient(var(--sky), var(--sky-low) calc(var(--art) - 14px), var(--ground) calc(var(--art) - 14px));
+  color: var(--on-sky);
+}
+.scene-art { display: block; width: 100%; height: var(--art); }
+.scene-text { position: absolute; top: 10px; left: 20px; right: 20px; }
+.scene-text h2 { font-size: 1.0625rem; font-weight: 500; }
+.hero-elapsed { font-family: "Fredoka","Nunito",sans-serif; font-size: 2.75rem; font-weight: 600; line-height: 1.05; }
+.hero-detail { font-size: .875rem; font-weight: 600; margin-top: 4px; max-width: 62%; overflow-wrap: anywhere; white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.scene-actions { background: var(--ground); padding: 4px 16px 14px; margin-top: -1px; text-align: center; }
+.scene-actions .btn.text { color: #fff; }
+
+.btn-log {
+  width: 100%; height: 68px; border-radius: 22px;
+  background: var(--primary); color: var(--on-primary);
+  font-family: "Fredoka","Nunito",sans-serif; font-size: 1.4rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 65%, #000);
+  transition: box-shadow .1s, transform .1s;
+}
+.btn-log:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--primary) 65%, #000); }
+.btn-log .em { font-size: 1.8rem; }
 
 /* ═══ Cards ═══ */
 .card {
   background: var(--surface-container-low);
-  border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  border-radius: 20px; padding: 16px; margin-bottom: 12px;
 }
-.card.filled { background: var(--surface-container-highest); }
-.card.hero {
-  background: var(--primary-container); color: var(--on-primary-container);
-  text-align: center; padding: 28px 20px 24px;
-}
-.card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--on-surface); }
-.card.hero h2 { color: inherit; opacity: .8; font-size: .875rem; font-weight: 500; margin-bottom: 4px; letter-spacing: .02em; }
-
-.hero-elapsed { font-family: "Google Sans","Roboto",sans-serif; font-size: 2.6rem; font-weight: 500; line-height: 1.15; }
-.hero-detail { font-size: .875rem; opacity: .85; margin-top: 6px; }
+.card h2 { font-size: 1.125rem; margin-bottom: 8px; }
 
 /* ═══ Buttons ═══ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 40px; padding: 0 24px; border-radius: 20px;
-  font-family: "Google Sans","Roboto",sans-serif;
-  font-size: .875rem; font-weight: 500; letter-spacing: .01em;
+  min-height: 44px; padding: 0 22px; border-radius: 22px;
+  font-family: "Fredoka","Nunito",sans-serif; font-size: 1rem; font-weight: 500;
   transition: box-shadow .15s, background .15s;
 }
 .btn.filled { background: var(--primary); color: var(--on-primary); }
 .btn.filled:hover { box-shadow: var(--shadow-1); }
 .btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
 .btn.text { color: var(--primary); padding: 0 12px; }
-.btn.outlined { border: 1px solid var(--outline); color: var(--primary); background: transparent; }
+.btn.outlined { border: 1.5px solid var(--outline); color: var(--primary); background: transparent; }
 .btn.error-tonal { background: var(--error-container); color: var(--on-error-container); }
-.btn:disabled { opacity: .38; cursor: default; box-shadow: none !important; }
-
-.btn-log {
-  width: 100%; height: 64px; border-radius: 20px; margin-top: 20px;
-  background: var(--primary); color: var(--on-primary);
-  font-family: "Google Sans","Roboto",sans-serif;
-  font-size: 1.25rem; font-weight: 500;
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  box-shadow: var(--shadow-1); transition: box-shadow .15s, transform .1s;
-}
-.btn-log:active { transform: scale(.985); box-shadow: none; }
-.btn-log .em { font-size: 1.7rem; }
+.btn:disabled { opacity: .45; cursor: default; box-shadow: none !important; }
 
 /* ═══ Chips ═══ */
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
-  height: 32px; padding: 0 14px; border-radius: 8px;
-  font-size: .8125rem; font-weight: 500;
-  border: 1px solid var(--outline-variant); color: var(--on-surface-variant);
-  background: transparent;
+  min-height: 34px; padding: 0 14px; border-radius: 99px;
+  font-size: .875rem; font-weight: 700; white-space: nowrap;
+  background: var(--surface-container-highest); color: var(--on-surface);
 }
-.chip.pa { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
-.chip.pb { background: var(--tertiary-container); color: var(--on-tertiary-container); border-color: transparent; }
-.chip.status-open { background: var(--error-container); color: var(--on-error-container); border-color: transparent; }
-.chip.status-ack  { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
-.chip.status-done { background: var(--surface-container-highest); color: var(--on-surface-variant); border-color: transparent; }
-.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip.pa { background: var(--mom); color: var(--on-mom); }
+.chip.pb { background: var(--dad); color: var(--on-dad); }
+.chip.status-open { background: var(--error-container); color: var(--on-error-container); }
+.chip.status-ack  { background: var(--secondary-container); color: var(--on-secondary-container); }
 
-/* ═══ Stat row ═══ */
-.stat-row { display: flex; gap: 12px; }
-.stat-row .card { flex: 1; margin-bottom: 0; text-align: center; padding: 14px 8px; }
-.stat-num { font-family: "Google Sans","Roboto",sans-serif; font-size: 1.75rem; font-weight: 500; color: var(--primary); }
-.stat-label { font-size: .75rem; color: var(--on-surface-variant); margin-top: 2px; }
+/* ═══ Home tiles ═══ */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile {
+  background: var(--surface-container-low); border-radius: 20px; padding: 12px 6px;
+  text-align: center; min-height: 96px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.tile.pa { background: var(--mom); color: var(--on-mom); }
+.tile.pb { background: var(--dad); color: var(--on-dad); }
+.tile .dino-ic { width: 45px; height: 30px; }
+.tile-num { font-family: "Fredoka","Nunito",sans-serif; font-size: 1.75rem; font-weight: 600; line-height: 1.1; }
+.tile-label { font-size: .8125rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.growth-strip {
+  width: 100%; text-align: left; display: flex; align-items: center; gap: 14px;
+}
+.growth-strip .mi { width: 28px; height: 28px; color: var(--primary); }
+.growth-strip .gs-main { flex: 1; min-width: 0; }
+.growth-strip .disp { font-size: 1.125rem; }
+.growth-strip .gs-sub { font-size: .8125rem; color: var(--on-surface-variant); }
 
 /* ═══ Lists ═══ */
 .list-item {
   display: flex; align-items: flex-start; gap: 14px;
-  padding: 12px 4px; border-bottom: 1px solid var(--outline-variant);
+  padding: 12px 0; border-bottom: 1px solid var(--outline-variant);
 }
 .list-item:last-child { border-bottom: none; }
 .list-item .li-icon {
   width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   background: var(--surface-container-highest); font-size: 1.15rem;
-  color: var(--on-surface-variant);
 }
-.list-item .li-body { flex: 1; min-width: 0; }
-.list-item .li-title { font-size: .9375rem; }
+.list-item .li-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list-item .li-title { font-size: .9375rem; font-weight: 600; }
 .list-item .li-sub { font-size: .8125rem; color: var(--on-surface-variant); margin-top: 1px; }
-.list-item .li-end { font-size: .75rem; color: var(--on-surface-variant); white-space: nowrap; padding-top: 4px; }
 .voided .li-title { text-decoration: line-through; opacity: .6; }
+
+/* ═══ Growth ═══ */
+.growth-top { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 12px; gap: 12px; }
+.growth-top h2 { font-size: 1.5rem; }
+.growth-top .seg { width: 176px; flex-shrink: 0; }
+.growth-now {
+  position: relative; border-radius: 24px; overflow: hidden; padding: 18px 20px 16px; margin-bottom: 12px;
+  background: linear-gradient(var(--sky), var(--sky-low)); color: var(--on-sky);
+}
+.growth-now svg.peek { position: absolute; right: 10px; bottom: -26px; width: 184px; height: 122px; }
+.gn-row { position: relative; max-width: 62%; }
+.gn-row + .gn-row { margin-top: 12px; }
+.gn-label { font-size: .875rem; font-weight: 700; }
+.gn-val { font-family: "Fredoka","Nunito",sans-serif; font-size: 2.25rem; font-weight: 600; line-height: 1.05; }
+.gn-val small { font-size: 1.125rem; font-weight: 500; }
+.gn-sub { font-size: .8125rem; font-weight: 600; }
+.growth-log { width: 100%; min-height: 56px; border-radius: 20px; font-size: 1.1875rem; font-weight: 600; margin-bottom: 12px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 /* ═══ Calendar ═══ */
 .cal-header { display: flex; align-items: center; margin-bottom: 8px; }
-.cal-header h2 { flex: 1; font-size: 1.125rem; padding-left: 8px; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.cal-dow { text-align: center; font-size: .6875rem; font-weight: 500; color: var(--on-surface-variant); padding: 6px 0 8px; }
+.cal-header h2 { flex: 1; font-size: 1.25rem; padding-left: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-dow { text-align: center; font-size: .8125rem; font-weight: 700; color: var(--on-surface-variant); padding: 6px 0; }
 .cal-cell {
-  aspect-ratio: 1 / 1.15; border-radius: 12px; position: relative;
+  aspect-ratio: 1 / 1.15; border-radius: 14px; position: relative;
   display: flex; flex-direction: column; align-items: center;
-  padding-top: 6px; font-size: .8125rem;
+  padding: 6px 0 0; font-size: .875rem;
   background: var(--surface-container-low); color: var(--on-surface);
-  transition: background .12s; overflow: hidden; width: 100%;
+  overflow: hidden; width: 100%;
 }
 .cal-cell:active { filter: brightness(.94); }
 .cal-cell.blank { background: transparent; pointer-events: none; }
-.cal-cell.pa { background: var(--primary-container); color: var(--on-primary-container); }
-.cal-cell.pb { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.cal-cell.pa { background: var(--mom); color: var(--on-mom); }
+.cal-cell.pb { background: var(--dad); color: var(--on-dad); }
+.cal-cell .day-num { height: 24px; display: flex; align-items: center; font-weight: 700; }
 .cal-cell.today .day-num {
   background: var(--primary); color: var(--on-primary);
-  width: 24px; height: 24px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; justify-content: center;
 }
-.cal-cell .day-num { height: 24px; display: flex; align-items: center; font-weight: 500; }
-.cal-cell .poop-badge { font-size: .72rem; margin-top: 2px; line-height: 1.1; }
+.cal-cell .poop-badge { font-size: .8125rem; margin-top: 2px; line-height: 1.1; white-space: nowrap; }
 .cal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 /* ═══ FAB ═══ */
 .fab {
   position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom));
-  height: 56px; padding: 0 20px; border-radius: 16px; z-index: 15;
-  background: var(--primary-container); color: var(--on-primary-container);
+  height: 56px; padding: 0 20px; border-radius: 20px; z-index: 15;
+  background: var(--primary); color: var(--on-primary);
   box-shadow: var(--shadow-2);
   display: flex; align-items: center; gap: 10px;
-  font-family: "Google Sans","Roboto",sans-serif; font-size: .9375rem; font-weight: 500;
+  font-family: "Fredoka","Nunito",sans-serif; font-size: 1.0625rem; font-weight: 600;
 }
 .fab:active { box-shadow: var(--shadow-1); }
+#view-requests { padding-bottom: 88px; }
 
 /* ═══ Bottom navigation ═══ */
 .nav-bar {
@@ -266,24 +337,23 @@ h1,h2,h3 { font-family: "Google Sans", "Roboto", sans-serif; font-weight: 500; m
   padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
 }
 .nav-item {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  font-size: .75rem; font-weight: 500; color: var(--on-surface-variant);
+  flex: 1; min-width: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: .8125rem; font-weight: 700; color: var(--on-surface-variant);
 }
 .nav-item .ind {
   width: 56px; height: 32px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
-  transition: background .15s;
 }
 .nav-item.active { color: var(--on-surface); }
-.nav-item.active .ind { background: var(--secondary-container); }
-.nav-item.active .ind .mi { color: var(--on-secondary-container); }
+.nav-item.active .ind { background: var(--primary); color: var(--on-primary); }
 
 /* ═══ Dialogs & sheets ═══ */
 .scrim {
   position: fixed; inset: 0; background: var(--scrim); z-index: 40;
   display: flex; align-items: center; justify-content: center; padding: 24px 16px;
 }
-.scrim.gate { background: var(--surface); z-index: 50; }
+.scrim.gate { background: linear-gradient(var(--sky), var(--sky-low) 55%, var(--ground) 55%); z-index: 50; flex-direction: column; }
+.gate-dino { width: 210px; height: 126px; margin-bottom: -6px; flex-shrink: 0; }
 body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-settings { display: none !important; }
 .scrim.sheet-host { align-items: flex-end; padding: 0; }
 .dialog {
@@ -291,103 +361,112 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   padding: 24px; width: 100%; max-width: 400px; max-height: 86dvh; overflow-y: auto;
   box-shadow: var(--shadow-3);
 }
-.dialog h2 { font-size: 1.375rem; font-weight: 500; margin-bottom: 14px; }
-.dialog .dlg-body { font-size: .875rem; color: var(--on-surface-variant); line-height: 1.5; }
+.dialog h2 { font-size: 1.5rem; margin-bottom: 12px; }
+.dialog .dlg-body { font-size: .9375rem; color: var(--on-surface-variant); margin: 0; }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
 .sheet {
-  background: var(--surface-container); border-radius: 28px 28px 0 0;
+  background: var(--surface-container-high); border-radius: 28px 28px 0 0;
   width: 100%; max-width: 640px; margin: 0 auto;
   padding: 8px 20px calc(24px + env(safe-area-inset-bottom));
-  max-height: 82dvh; overflow-y: auto; box-shadow: var(--shadow-3);
+  max-height: 86dvh; overflow-y: auto; box-shadow: var(--shadow-3);
 }
-.sheet .drag { width: 32px; height: 4px; border-radius: 2px; background: var(--outline-variant); margin: 8px auto 16px; }
-.sheet h2 { font-size: 1.25rem; margin-bottom: 4px; }
-.sheet .sheet-sub { font-size: .8125rem; color: var(--on-surface-variant); margin-bottom: 14px; }
+.sheet .drag { width: 36px; height: 4px; border-radius: 2px; background: var(--outline-variant); margin: 8px auto 16px; }
+.sheet h2 { font-size: 1.375rem; margin-bottom: 4px; }
+.sheet .sheet-sub { font-size: .875rem; color: var(--on-surface-variant); margin-bottom: 14px; }
 
 /* ═══ Form fields ═══ */
 .field { margin-bottom: 14px; }
-.field label { display: block; font-size: .75rem; font-weight: 500; color: var(--on-surface-variant); margin-bottom: 6px; }
-.field input[type=text], .field input[type=email], .field input[type=password], .field input[type=datetime-local], .field textarea, .field select {
-  width: 100%; padding: 14px 16px; border-radius: 12px;
-  border: 1px solid var(--outline); background: var(--surface-container-lowest);
+.field label { display: block; font-size: .875rem; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%; min-width: 0; padding: 13px 16px; border-radius: 14px; -webkit-appearance: none; appearance: none;
+  border: 1.5px solid var(--outline); background: var(--surface-container-lowest);
   outline: none;
 }
 .field input:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 .field textarea { resize: vertical; min-height: 72px; }
+.form-err { color: var(--error); font-size: .875rem; font-weight: 600; min-height: 1.4em; }
 
-.seg { display: flex; border: 1px solid var(--outline); border-radius: 20px; overflow: hidden; }
+.seg { display: flex; border: 1.5px solid var(--outline); border-radius: 22px; overflow: hidden; }
 .seg button {
-  flex: 1; height: 40px; font-size: .875rem; font-weight: 500;
-  color: var(--on-surface); border-left: 1px solid var(--outline);
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1; min-width: 0; min-height: 41px; padding: 0 4px; font-size: .9375rem; font-weight: 700;
+  color: var(--on-surface); border-left: 1.5px solid var(--outline);
 }
 .seg button:first-child { border-left: none; }
 .seg button.sel { background: var(--secondary-container); color: var(--on-secondary-container); }
+#day-custody-seg button.sel[data-cust=A] { background: var(--mom); color: var(--on-mom); }
+#day-custody-seg button.sel[data-cust=B] { background: var(--dad); color: var(--on-dad); }
 
-.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: .875rem; }
-.switch-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: .9375rem; }
+.switch-row input { width: 22px; height: 22px; accent-color: var(--primary); }
 
 /* ═══ Snackbar ═══ */
 .snackbar {
   position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 60;
   background: var(--inverse-surface); color: var(--inverse-on-surface);
-  border-radius: 8px; padding: 12px 18px; font-size: .875rem;
-  box-shadow: var(--shadow-2); max-width: min(90vw, 480px);
-  display: flex; align-items: center; gap: 16px;
+  border-radius: 14px; padding: 12px 18px; font-size: .9375rem; font-weight: 600;
+  box-shadow: var(--shadow-2); width: max-content; max-width: min(90vw, 480px);
   animation: snack-in .2s ease-out;
 }
 @keyframes snack-in { from { opacity: 0; transform: translate(-50%, 8px); } }
-.snackbar button { color: #B7F397; font-weight: 500; white-space: nowrap; }
-@media (prefers-color-scheme: dark) { .snackbar button { color: #285020; } }
 
 /* ═══ Misc ═══ */
-.empty { text-align: center; color: var(--on-surface-variant); font-size: .875rem; padding: 32px 16px; }
+.empty { text-align: center; color: var(--on-surface-variant); font-size: .9375rem; padding: 28px 16px; }
 .empty .em { font-size: 2.2rem; display: block; margin-bottom: 8px; }
-.section-label { font-size: .8125rem; font-weight: 500; color: var(--on-surface-variant); margin: 18px 4px 8px; }
+.empty .dino-ic { display: block; margin: 0 auto 10px; width: 90px; height: 60px; opacity: .55; }
+.section-label { font-size: .875rem; font-weight: 700; color: var(--on-surface-variant); margin: 16px 0 8px; }
 .adrian-avatar {
-  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
-  background: var(--tertiary-container); color: var(--on-tertiary-container);
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: var(--adrian); color: var(--on-adrian);
   display: flex; align-items: center; justify-content: center;
 }
-.adrian-avatar .mi { width: 26px; height: 26px; }
+.adrian-avatar .mi { width: 32px; height: 32px; }
+.adrian-avatar.s { width: 36px; height: 36px; }
+.adrian-avatar.s .mi { width: 24px; height: 24px; }
 .chat { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.bubble { max-width: 85%; border-radius: 16px; padding: 10px 14px; font-size: .9rem; }
-.bubble .meta { font-size: .72rem; color: var(--on-surface-variant); margin-bottom: 3px; }
-.bubble.me { align-self: flex-end; background: var(--primary-container); color: var(--on-primary-container); border-bottom-right-radius: 4px; }
-.bubble.me .meta { color: inherit; opacity: .75; }
-.bubble.them { align-self: flex-start; background: var(--surface-container-high); border-bottom-left-radius: 4px; }
-.bubble.adrian { align-self: stretch; max-width: 100%; background: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; gap: 10px; align-items: flex-start; }
-.bubble.adrian .meta { color: inherit; opacity: .75; }
-.bubble.adrian .quote {
-  margin-top: 6px; padding: 8px 12px; border-radius: 8px; font-weight: 500;
-  border-left: 3px solid var(--tertiary);
-  background: color-mix(in srgb, var(--surface) 45%, transparent);
+.bubble { border-radius: 18px; padding: 12px 14px; font-size: .9375rem; display: flex; gap: 10px; align-items: flex-start; }
+.bubble > div { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.bubble .meta { font-size: .8125rem; opacity: .85; }
+.bubble .quote {
+  margin-top: 6px; padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
-.bubble.adrian.by-a { background: var(--primary-container); color: var(--on-primary-container); }
-.bubble.adrian.by-a .quote { border-left-color: var(--primary); }
-.bubble.adrian.sys { background: transparent; border: 1px dashed var(--outline-variant); color: var(--on-surface-variant); align-self: stretch; }
+.bubble.by-a { background: var(--mom); color: var(--on-mom); }
+.bubble.by-b { background: var(--dad); color: var(--on-dad); }
+.bubble.sys { display: block; border: 1.5px dashed var(--outline-variant); color: var(--on-surface-variant); }
 .tpl-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-.tpl { text-align: left; border: 1px solid var(--outline-variant); border-radius: 12px; padding: 12px 14px; font-size: .9rem; transition: background .12s; }
-.tpl.sel { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; font-weight: 500; }
-.rule { display: flex; gap: 10px; padding: 7px 0; font-size: .8125rem; color: var(--on-surface-variant); line-height: 1.45; }
-.rule .r-em { flex-shrink: 0; }
-.rule b { color: var(--on-surface); font-weight: 500; }
-.conduct-note { display: flex; gap: 8px; align-items: flex-start; font-size: .75rem; color: var(--on-surface-variant); line-height: 1.45; margin: 2px 0 10px; }
-.conduct-note .r-em { flex-shrink: 0; }
-.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.photo-cell {
-  aspect-ratio: 1; border-radius: 12px; overflow: hidden; position: relative;
-  background: var(--surface-container-high); padding: 0; width: 100%;
-}
-.photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo-cell .ph-by {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  font-size: .65rem; padding: 3px 6px; text-align: left;
-  background: rgba(0,0,0,.5); color: #fff;
-}
-#photo-view-img { width: 100%; max-height: 60dvh; object-fit: contain; border-radius: 16px; background: var(--surface-container-lowest); }
-.fairness-note { font-size: .75rem; color: var(--on-surface-variant); text-align: center; padding: 8px 24px 0; line-height: 1.5; }
+.tpl { text-align: left; border: 1.5px solid var(--outline-variant); border-radius: 14px; padding: 11px 14px; font-size: .9375rem; font-weight: 600; }
+.tpl.sel { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
+.rule { display: flex; gap: 10px; padding: 6px 0; font-size: .875rem; color: var(--on-surface-variant); }
+.rule .r-em, .conduct-note .r-em { flex-shrink: 0; }
+.rule b { color: var(--on-surface); }
+.conduct-note { display: flex; gap: 8px; align-items: flex-start; font-size: .8125rem; color: var(--on-surface-variant); margin: 2px 0 10px; }
+.fairness-note { font-size: .8125rem; color: var(--on-surface-variant); text-align: center; padding: 8px 16px 0; margin: 0; }
+@media (min-width: 672px) { .scene { border-radius: 0 0 28px 28px; } .scene-text { top: 24px; left: 28px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ═══ Growth charts ═══ */
+.gp-note { font-size: .875rem; color: var(--on-surface-variant); margin: -4px 0 8px; }
+.growth-chart { display: block; width: 100%; height: 230px; }
+.growth-chart text { font: 600 13px "Nunito", system-ui, sans-serif; fill: var(--on-surface-variant); }
+.growth-chart .grid { stroke: var(--outline-variant); stroke-width: 1; }
+.growth-chart .band { fill: var(--mom-line); opacity: .18; }
+.growth-chart .mid { fill: none; stroke: var(--mom-line); stroke-width: 1.5; opacity: .7; }
+.growth-chart .mine { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-linejoin: round; }
+.growth-chart .future { fill: none; stroke: var(--primary); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+.growth-chart .halo { fill: var(--surface-container-low); }
+.growth-chart .foot { fill: var(--primary); }
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8125rem; font-weight: 600; color: var(--on-surface-variant); margin-top: 6px; }
+.chart-key span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-key i { width: 18px; height: 0; border-top: 3px solid var(--primary); }
+.chart-key .k-dash { border-top-style: dotted; }
+.chart-key .k-band { height: 12px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--mom-line) 32%, transparent); }
+.proj { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.proj th { text-align: left; font-weight: 700; }
+.proj thead th { font-size: .8125rem; color: var(--on-surface-variant); padding-bottom: 4px; }
+.proj tbody th, .proj td { border-top: 1px solid var(--outline-variant); padding: 10px 6px 10px 0; vertical-align: top; }
+.proj td { font-family: "Fredoka","Nunito",sans-serif; font-weight: 500; }
+.proj small { display: block; font-size: .8125rem; font-weight: 500; color: var(--on-surface-variant); }
 </style>
 </head>
 <body>
@@ -399,19 +478,33 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></symbol>
-  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></symbol>
-  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M20 9V7c0-1.1-.9-2-2-2h-3c0-1.66-1.34-3-3-3S9 3.34 9 5H6c-1.1 0-2 .9-2 2v2c-1.66 0-3 1.34-3 3s1.34 3 3 3v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c1.66 0 3-1.34 3-3s-1.34-3-3-3zm-2 10H6V7h12v12zm-9-6c-.83 0-1.5-.67-1.5-1.5S8.17 10 9 10s1.5.67 1.5 1.5S9.83 13 9 13zm7.5-1.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zM8 15h8v2H8v-2z"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 7 7 6.96 6.96 0 0 1-4.94-2.06l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
   <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></symbol>
-  <symbol id="i-photos" viewBox="0 0 24 24"><path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4 2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></symbol>
+  <!-- Adrian: a robot dinosaur head -->
+  <symbol id="i-adrian" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.2 1.2a1.7 1.7 0 0 1 .75 3.22V6H15c3.9 0 7 2.6 7 6v2.2h-2.2L18.7 16l-1.5-1.8-1.5 1.8-1.5-1.8-1.5 1.8-1.4-1.8v3.3H20c0 2.5-1.9 4.5-4.3 4.5H8.5C4.9 22 2 19.1 2 15.5V11c0-2.6 1.9-4.6 4.45-4.95V4.42A1.7 1.7 0 0 1 7.2 1.2zM7 9v3.2h3.6V9zm11.2.9a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/></symbol>
+  <!-- Parent dinosaurs: long-neck for parent A, triceratops for parent B -->
+  <symbol id="d-longneck" viewBox="0 0 120 80"><path d="M2 68c14 2 22-6 32-17 11-12 32-15 45-9 6 2 8-6 9-15 1-14 6-22 17-22 8 0 13 4 13 9 0 5-5 8-12 8-3 0-4 2-4 6 0 16-3 27-10 34v14H80V66c-9 3-20 3-28 1v9H40V63C29 73 14 76 2 68z"/></symbol>
+  <symbol id="d-trike" viewBox="0 0 120 80"><path d="M3 54c13 0 18-10 28-18 13-10 33-11 45-6 0-9 3-18 9-24 9 3 14 10 15 19l17-13-10 21 9-3-4 11c5 4 6 12 1 16-5 5-15 6-24 3l1 16H76l-3-13c-8 3-19 3-26 1l-1 12H32l-3-17C20 63 10 61 3 54z"/></symbol>
+  <symbol id="d-foot" viewBox="0 0 24 24"><ellipse cx="12" cy="17.500" rx="5.200" ry="5"/><ellipse cx="12" cy="6.500" rx="2.500" ry="6"/><ellipse cx="4.800" cy="9.800" rx="2.300" ry="5.200" transform="rotate(-32 4.800 9.800)"/><ellipse cx="19.200" cy="9.800" rx="2.300" ry="5.200" transform="rotate(32 19.200 9.800)"/></symbol>
+  <!-- Full-color long-neck used in the scenes -->
+  <symbol id="dino" viewBox="50 24 312 206">
+    <g fill="var(--dino-shade)"><rect x="196" y="160" width="25" height="62" rx="10"/><rect x="246" y="160" width="25" height="62" rx="10"/></g>
+    <path fill="var(--dino)" d="M54 188c36 4 62-8 88-34 24-26 76-38 112-22 22 8 32-16 36-46 4-34 14-54 40-54 18 0 28 8 28 20 0 13-12 20-28 20-10 0-12 6-12 18 0 46-10 82-38 100-34 16-92 18-122 2-32 16-72 20-104-4z"/>
+    <path fill="var(--dino-belly)" d="M318 98c0 46-10 78-38 94-34 15-88 17-118 3 40 0 84-2 108-22 22-18 28-42 30-82 2-14 8-22 20-24-2 6-2 20-2 31z"/>
+    <g fill="var(--dino)"><rect x="166" y="158" width="28" height="68" rx="11"/><rect x="270" y="158" width="28" height="68" rx="11"/></g>
+    <g fill="var(--dino-shade)"><ellipse cx="172" cy="148" rx="10" ry="8"/><ellipse cx="202" cy="138" rx="12" ry="8"/><ellipse cx="234" cy="141" rx="9" ry="7"/><ellipse cx="140" cy="172" rx="7" ry="5"/><ellipse cx="297" cy="92" rx="4" ry="8"/></g>
+    <circle cx="331" cy="46" r="4.500" fill="var(--dino-ink)"/><circle cx="332.500" cy="44.500" r="1.500" fill="#fff"/>
+    <path d="M336 62c6 0 12-2 16-6" fill="none" stroke="var(--dino-ink)" stroke-width="2.500" stroke-linecap="round"/>
+  </symbol>
 </svg>
 
 <!-- ═══ Top app bar ═══ -->
 <header class="top-bar">
   <div class="title-wrap">
     <h1 id="app-title">Care Log</h1>
-    <div class="subtitle" id="app-subtitle">Shared co-parenting tracker</div>
+    <div class="subtitle" id="app-subtitle">Shared tracker</div>
   </div>
   <span class="mode-badge" id="mode-badge">DEMO</span>
   <button class="icon-btn" id="btn-settings" aria-label="Settings"><svg class="mi"><use href="#i-settings"/></svg></button>
@@ -419,30 +512,41 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 
 <!-- ═══ Home ═══ -->
 <main class="view" id="view-home">
-  <div class="card hero">
-    <h2>Last poo</h2>
-    <div class="hero-elapsed" id="hero-elapsed">—</div>
-    <div class="hero-detail" id="hero-detail">No entries yet</div>
-    <button class="btn-log" id="btn-quick-log"><span class="em">💩</span> Log poo now</button>
-    <div style="margin-top:8px">
-      <button class="btn text" id="btn-detail-log" style="color:var(--on-primary-container)">Log with time &amp; note…</button>
+  <div class="scene">
+    <svg class="scene-art" viewBox="0 0 400 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <circle cx="352" cy="38" r="20" fill="var(--orb)"/>
+      <g fill="var(--star)"><circle cx="230" cy="26" r="1.500"/><circle cx="292" cy="62" r="1.200"/><circle cx="262" cy="96" r="1.500"/><circle cx="386" cy="86" r="1.500"/><circle cx="310" cy="18" r="1.200"/><circle cx="206" cy="70" r="1.200"/></g>
+      <path fill="var(--volcano)" d="M10 214 70 132c4-5 24-5 28 0l66 82z"/>
+      <path fill="var(--volcano-shade)" d="m98 132 66 82h-54l-20-84c4 0 7 1 8 2z"/>
+      <path fill="var(--lava)" d="M70 132c4-5 24-5 28 0l6 9c-5 3-7 10-11 10s-3-8-8-8-5 13-10 13-5-9-11-15z"/>
+      <path fill="var(--hill-far)" d="M0 196c50-26 110-20 160-2s150 4 240-18v74H0z"/>
+      <path fill="var(--hill-mid)" d="M0 214c70-20 130-4 200 0s140-22 200-14v50H0z"/>
+      <path fill="var(--ground)" d="M0 232c90-10 290-10 400 0v18H0z"/>
+      <use href="#dino" x="158" y="94" width="222" height="147"/>
+      <g fill="var(--leaf)"><path d="M14 240c-2-18-8-26-16-30 12 0 18 6 20 14 1-12 7-20 16-24-4 10-8 20-10 40z"/><path d="M382 244c-1-14-5-20-12-24 9 0 14 5 16 12 1-10 6-17 14-20v32z"/></g>
+    </svg>
+    <div class="scene-text">
+      <h2>Last poo</h2>
+      <div class="hero-elapsed" id="hero-elapsed">—</div>
+      <div class="hero-detail" id="hero-detail">No entries yet</div>
+    </div>
+    <div class="scene-actions">
+      <button class="btn-log" id="btn-quick-log"><span class="em">💩</span> Log poo now</button>
+      <button class="btn text" id="btn-detail-log" style="margin-top:8px">Add a time or note</button>
     </div>
   </div>
 
   <div class="card" id="away-card" hidden></div>
 
-  <div class="card" id="today-card">
-    <h2>Today</h2>
-    <div id="today-content" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div>
+  <div class="tiles">
+    <button class="tile" id="tile-custody"></button>
+    <button class="tile" id="tile-poops"><span class="tile-num" id="stat-today">0</span><span class="tile-label">poos today<br><span id="stat-week">0</span> in 7 days</span></button>
+    <button class="tile" id="tile-requests"><span class="tile-num" id="stat-open-req">0</span><span class="tile-label">open requests</span></button>
   </div>
 
-  <div class="stat-row">
-    <div class="card"><div class="stat-num" id="stat-today">0</div><div class="stat-label">poos today</div></div>
-    <div class="card"><div class="stat-num" id="stat-week">0</div><div class="stat-label">last 7 days</div></div>
-    <div class="card"><div class="stat-num" id="stat-open-req">0</div><div class="stat-label">open requests</div></div>
-  </div>
+  <button class="card growth-strip" id="tile-growth"></button>
 
-  <div class="card" style="margin-top:12px">
+  <div class="card">
     <h2>Recent activity</h2>
     <div id="home-recent"></div>
   </div>
@@ -466,11 +570,11 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 <!-- ═══ Requests (Adrian) ═══ -->
 <main class="view" id="view-requests" hidden>
   <div class="card" style="display:flex;gap:14px;align-items:flex-start">
-    <div class="adrian-avatar"><svg class="mi"><use href="#i-robot"/></svg></div>
+    <div class="adrian-avatar"><svg class="mi"><use href="#i-adrian"/></svg></div>
     <div>
-      <div style="font-weight:500;font-family:'Google Sans','Roboto',sans-serif;font-size:1rem">Adrian</div>
-      <div style="font-size:.8125rem;color:var(--on-surface-variant);margin-top:2px" id="adrian-intro">
-        I'm the messenger. Pick a request, and I'll pass it along so neither of you has to
+      <div class="disp" style="font-size:1.25rem">Adrian</div>
+      <div style="font-size:.9375rem;color:var(--on-surface-variant)" id="adrian-intro">
+        I'm your robot dinosaur messenger. Pick a request, and I'll pass it along so neither of you has to
         start the conversation. I'm automated — and every request shows which parent it's from.
       </div>
     </div>
@@ -478,7 +582,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 
   <div class="card">
     <h2 style="display:flex;align-items:center;gap:8px;margin-bottom:6px">Adrian's ground rules</h2>
-    <div style="font-size:.75rem;color:var(--on-surface-variant);margin-bottom:8px">Same rules for both of you. I'll nudge you about them, but I can't enforce them — that part is on you two.</div>
+    <div style="font-size:.875rem;color:var(--on-surface-variant);margin-bottom:6px">Same rules for both of you. I'll nudge you about them, but I can't enforce them — that part is on you two.</div>
     <div class="rule"><span class="r-em">🧒</span><span><b>Keep it about <span class="child-ref">your son</span>.</b> Requests and replies are for coordinating his care — not for rehashing disagreements with each other.</span></div>
     <div class="rule"><span class="r-em">🕊️</span><span><b>Stay civil.</b> No name-calling, blame, or sarcasm. Upset? Wait an hour before you send.</span></div>
     <div class="rule"><span class="r-em">⏱️</span><span><b>Reply within a day.</b> Even "let me think about it" counts — silence stalls things for him.</span></div>
@@ -489,40 +593,55 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   <div id="req-list"></div>
 </main>
 
-<!-- ═══ Photos ═══ -->
-<main class="view" id="view-photos" hidden>
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-    <h2 style="margin:0">Photos</h2>
-    <button class="btn filled" id="btn-add-photo"><svg class="mi sm"><use href="#i-add"/></svg> Add photo</button>
+<!-- ═══ Growth ═══ -->
+<main class="view" id="view-growth" hidden>
+  <div class="growth-top">
+    <h2>Growth</h2>
+    <div class="seg" id="unit-seg" role="group" aria-label="Units">
+      <button data-unit="us">lb, in</button>
+      <button data-unit="metric">kg, cm</button>
+    </div>
   </div>
-  <div class="photo-grid" id="photo-grid"></div>
-  <div class="empty" id="photos-empty"><span class="em">📷</span>No photos yet.<br>Share moments and useful pics — outfits packed, that rash for the doctor, artwork.</div>
-  <p class="fairness-note">Photos are visible to both parents, labeled with who added them, and can be flagged as removed but never deleted.</p>
+  <div class="growth-now">
+    <svg class="peek" aria-hidden="true"><use href="#dino"/></svg>
+    <div class="gn-row"><div class="gn-label">Height</div><div class="gn-val" id="gn-height">—</div><div class="gn-sub" id="gn-height-sub"></div></div>
+    <div class="gn-row"><div class="gn-label">Weight</div><div class="gn-val" id="gn-weight">—</div><div class="gn-sub" id="gn-weight-sub"></div></div>
+  </div>
+  <button class="btn filled growth-log" id="btn-log-growth"><svg class="mi"><use href="#i-ruler"/></svg> Log height or weight</button>
+  <div class="card" id="growth-bday" hidden>
+    <h2>Add <span class="child-poss">your son's</span> birthday</h2>
+    <p class="gp-note" style="margin:0 0 12px">Percentiles and projections depend on his exact age. Only the two of you can see it.</p>
+    <button class="btn tonal" id="btn-add-bday">Open settings</button>
+  </div>
+  <div id="growth-charts"></div>
+  <div class="card" id="growth-next" hidden></div>
+  <div id="growth-list"></div>
+  <p class="fairness-note" id="growth-source" hidden>Percentiles use the CDC growth charts for boys. Home measurements can be a little off, so go by his doctor's numbers for anything medical.</p>
 </main>
-<input type="file" id="photo-file" accept="image/*" hidden>
 
 <!-- ═══ History ═══ -->
 <main class="view" id="view-history" hidden>
   <div id="history-list"></div>
 </main>
 
-<button class="fab" id="fab-new-req" hidden><svg class="mi"><use href="#i-robot"/></svg> Ask Adrian</button>
+<button class="fab" id="fab-new-req" hidden><svg class="mi"><use href="#i-adrian"/></svg> Ask Adrian</button>
 
 <!-- ═══ Bottom nav ═══ -->
 <nav class="nav-bar">
   <button class="nav-item active" data-view="home"><span class="ind"><svg class="mi"><use href="#i-home"/></svg></span>Home</button>
   <button class="nav-item" data-view="calendar"><span class="ind"><svg class="mi"><use href="#i-calendar"/></svg></span>Calendar</button>
-  <button class="nav-item" data-view="requests"><span class="ind"><svg class="mi"><use href="#i-robot"/></svg></span>Adrian</button>
-  <button class="nav-item" data-view="photos"><span class="ind"><svg class="mi"><use href="#i-photos"/></svg></span>Photos</button>
+  <button class="nav-item" data-view="requests"><span class="ind"><svg class="mi"><use href="#i-adrian"/></svg></span>Adrian</button>
+  <button class="nav-item" data-view="growth"><span class="ind"><svg class="mi"><use href="#i-ruler"/></svg></span>Growth</button>
   <button class="nav-item" data-view="history"><span class="ind"><svg class="mi"><use href="#i-history"/></svg></span>History</button>
 </nav>
 
 <!-- ═══ Sign-in dialog (live mode) ═══ -->
 <div class="scrim gate" id="dlg-auth" hidden>
+  <svg class="gate-dino" aria-hidden="true"><use href="#dino"/></svg>
   <div class="dialog">
     <h2 id="auth-title">Sign in</h2>
     <p class="dlg-body">Care Log is private to you two. Each entry is permanently tied to the signed-in account that made it.</p>
-    <p class="dlg-body" id="auth-firsttime" style="background:var(--secondary-container);color:var(--on-secondary-container);border-radius:10px;padding:10px 12px;margin-top:10px">👋 <b>First time here?</b> Tap <b>Create account</b> below first — signing in only works once your account exists.</p>
+    <p class="dlg-body" id="auth-firsttime" style="background:var(--secondary-container);color:var(--on-secondary-container);border-radius:14px;padding:10px 12px;margin-top:10px"><b>First time here?</b> Tap <b>Create account</b> below first — signing in only works once your account exists.</p>
     <div class="field" style="margin-top:14px">
       <label for="auth-email">Email</label>
       <input type="email" id="auth-email" autocomplete="email" inputmode="email">
@@ -542,6 +661,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 
 <!-- ═══ Role claim dialog (live mode, once per account) ═══ -->
 <div class="scrim gate" id="dlg-claim" hidden>
+  <svg class="gate-dino" aria-hidden="true"><use href="#dino"/></svg>
   <div class="dialog">
     <h2>Which parent are you?</h2>
     <p class="dlg-body">This permanently links your account to your side of the record. Each side can only ever be claimed by one account.</p>
@@ -557,6 +677,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 
 <!-- ═══ Identity dialog (demo/preview mode only) ═══ -->
 <div class="scrim gate" id="dlg-identity" hidden>
+  <svg class="gate-dino" aria-hidden="true"><use href="#dino"/></svg>
   <div class="dialog">
     <h2>Who's using this device?</h2>
     <p class="dlg-body">Every entry you make is labeled with your name so both parents always know who logged what. Pick yourself:</p>
@@ -610,32 +731,21 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   </div>
 </div>
 
-<!-- ═══ Add photo dialog ═══ -->
-<div class="scrim" id="dlg-add-photo" hidden>
+<!-- ═══ Log growth dialog ═══ -->
+<div class="scrim" id="dlg-growth" hidden>
   <div class="dialog">
-    <h2>Add photo</h2>
-    <img id="photo-preview" alt="Preview" style="width:100%;max-height:40dvh;object-fit:contain;border-radius:12px;background:var(--surface-container-lowest)">
-    <div class="field" style="margin-top:12px">
-      <label for="photo-caption">Caption (optional)</label>
-      <input type="text" id="photo-caption" placeholder="e.g. Ready for school, rash on left arm…">
+    <h2>Log growth</h2>
+    <div class="two">
+      <div class="field"><label for="growth-height" id="growth-height-label">Height (in)</label><input type="text" inputmode="decimal" id="growth-height" autocomplete="off"></div>
+      <div class="field"><label for="growth-weight" id="growth-weight-label">Weight (lb)</label><input type="text" inputmode="decimal" id="growth-weight" autocomplete="off"></div>
     </div>
+    <div class="field"><label for="growth-date">Date measured</label><input type="date" id="growth-date"></div>
+    <div class="field"><label for="growth-note">Note (optional)</label><input type="text" id="growth-note" placeholder="e.g. at the doctor, shoes off"></div>
+    <div class="form-err" id="growth-err" role="alert"></div>
+    <p class="dlg-body">Fill in one or both. Entries are permanent, so check the numbers first.</p>
     <div class="dlg-actions">
-      <button class="btn text" data-close="dlg-add-photo">Cancel</button>
-      <button class="btn filled" id="photo-save">Add photo</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ Photo viewer sheet ═══ -->
-<div class="scrim sheet-host" id="dlg-photo" hidden>
-  <div class="sheet">
-    <div class="drag"></div>
-    <img id="photo-view-img" alt="Photo">
-    <h2 id="photo-view-caption" style="margin-top:10px"></h2>
-    <div class="sheet-sub" id="photo-view-meta"></div>
-    <div class="dlg-actions" style="justify-content:space-between">
-      <button class="btn error-tonal" id="photo-flag">Flag as removed</button>
-      <button class="btn text" data-close="dlg-photo">Close</button>
+      <button class="btn text" data-close="dlg-growth">Cancel</button>
+      <button class="btn filled" id="growth-save">Save</button>
     </div>
   </div>
 </div>
@@ -660,7 +770,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 <div class="scrim" id="dlg-new-req" hidden>
   <div class="dialog">
     <h2 style="display:flex;align-items:center;gap:10px">
-      <span class="adrian-avatar" style="width:36px;height:36px"><svg class="mi" style="width:20px;height:20px"><use href="#i-robot"/></svg></span>
+      <span class="adrian-avatar s"><svg class="mi"><use href="#i-adrian"/></svg></span>
       Ask Adrian
     </h2>
     <p class="dlg-body" id="adrian-ask-line" style="margin-bottom:12px"></p>
@@ -712,6 +822,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   <div class="dialog">
     <h2>Settings</h2>
     <div class="field"><label for="set-child">Child's name</label><input type="text" id="set-child"></div>
+    <div class="field"><label for="set-bday">Child's birthday (for growth percentiles)</label><input type="date" id="set-bday"></div>
     <div class="field"><label for="set-a">Parent 1 name</label><input type="text" id="set-a"></div>
     <div class="field"><label for="set-b">Parent 2 name</label><input type="text" id="set-b"></div>
     <p class="dlg-body" id="settings-identity-line"></p>
@@ -726,7 +837,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   </div>
 </div>
 
-<div class="snackbar" id="snackbar" hidden><span id="snack-text"></span><button id="snack-action" hidden></button></div>
+<div class="snackbar" id="snackbar" hidden><span id="snack-text"></span></div>
 
 <script>
 "use strict";
@@ -761,17 +872,6 @@ function makeLocalStore() {
     if (val === null) delete o[last]; else o[last] = val;
     save();
   }
-  function getAt(path) {
-    let o = data;
-    for (const p of path.split("/").filter(Boolean)) { o = (o || {})[p]; }
-    return o;
-  }
-  const topListeners = [];
-  const origSave = save;
-  save = function () {
-    origSave();
-    topListeners.forEach(l => l.cb(JSON.parse(JSON.stringify(getAt(l.path) || {}))));
-  };
   let seq = 0;
   function mkId() { return Date.now().toString(36) + "-" + (seq++).toString(36) + Math.random().toString(36).slice(2, 6); }
   return {
@@ -780,16 +880,7 @@ function makeLocalStore() {
     serverTs() { return Date.now(); },
     onRoot(cb) { listeners.push(cb); cb(JSON.parse(JSON.stringify(data))); },
     push(path, val) { const id = mkId(); setAt(path + "/" + id, val); return id; },
-    set(path, val) { setAt(path, val); },
-    watchTop(path, cb) {
-      const l = { path, cb };
-      topListeners.push(l);
-      cb(JSON.parse(JSON.stringify(getAt(path) || {})));
-      return () => { const i = topListeners.indexOf(l); if (i >= 0) topListeners.splice(i, 1); };
-    },
-    getTop(path) { return Promise.resolve(JSON.parse(JSON.stringify(getAt(path) || null))); },
-    pushTop(path, val) { const id = mkId(); setAt(path + "/" + id, val); return id; },
-    setTop(path, val) { setAt(path, val); }
+    set(path, val) { setAt(path, val); }
   };
 }
 
@@ -821,12 +912,6 @@ function makeFirebaseStore() {
     onRoot(cb) { listeners.push(cb); },
     push(path, val) { const ref = root.child(path).push(); ref.set(val).catch(fbErr); return ref.key; },
     set(path, val) { root.child(path).set(val).catch(fbErr); },
-    // Top-level trees outside /coparenting (photos live there so the main
-    // root subscription never downloads image data).
-    watchTop(path, cb) { const r = db.ref(path); r.on("value", s => cb(s.val() || {}), fbErr); return () => r.off(); },
-    getTop(path) { return db.ref(path).once("value").then(s => s.val()); },
-    pushTop(path, val) { const ref = db.ref(path).push(); ref.set(val).catch(fbErr); return ref.key; },
-    setTop(path, val) { db.ref(path).set(val).catch(fbErr); },
     authApi: {
       onState(cb) {
         let rolesRef = null, memberRef = null;
@@ -881,7 +966,7 @@ let currentView = "home";
 let calY, calM;                     // calendar year/month
 let openDayStr = null;              // date open in day sheet
 let openReqId = null;               // request open in detail sheet
-let voidTargetId = null;            // poop id pending void
+let voidTargetId = null;            // entry id pending void
 const todayD = new Date();
 calY = todayD.getFullYear(); calM = todayD.getMonth();
 
@@ -932,14 +1017,12 @@ function requestList() {
     .map(([id, r]) => ({ id, ...r }))
     .sort((a, b) => b.at - a.at);
 }
-function logEvent(type, summary) {
-  store.push("events", { type, summary, by: identity, at: store.now(), recordedAt: store.serverTs() });
+function logEvent(type, summary, extra) {
+  store.push("events", { ...extra, type, summary, by: identity, at: store.now(), recordedAt: store.serverTs() });
 }
-function showSnack(text, actionLabel, actionFn) {
-  const bar = $("snackbar"), act = $("snack-action");
+function showSnack(text) {
+  const bar = $("snackbar");
   $("snack-text").textContent = text;
-  if (actionLabel) { act.textContent = actionLabel; act.hidden = false; act.onclick = () => { bar.hidden = true; actionFn(); }; }
-  else act.hidden = true;
   bar.hidden = false;
   clearTimeout(showSnack._t);
   showSnack._t = setTimeout(() => { bar.hidden = true; }, 4000);
@@ -1139,15 +1222,22 @@ $("poop-save").onclick = () => {
 };
 
 /* ── Void (flag mistake) ── */
-function openVoid(id) { voidTargetId = id; $("void-reason").value = ""; $("dlg-void").hidden = false; }
+let voidKind = "poop";
+function openVoid(id, kind) { voidTargetId = id; voidKind = kind || "poop"; $("void-reason").value = ""; $("dlg-void").hidden = false; }
 $("void-confirm").onclick = () => {
-  const p = (data.poops || {})[voidTargetId];
-  if (!p) { $("dlg-void").hidden = true; return; }
   const reason = $("void-reason").value.trim() || "flagged as mistake";
-  store.set("poops/" + voidTargetId + "/voided", { by: identity, at: store.now(), reason });
-  logEvent("void", nameOf(identity) + " flagged a poo entry from " + fmtDateTime(p.at) + " as a mistake (" + reason + ")");
   $("dlg-void").hidden = true;
-  showSnack("Entry flagged — it stays visible in the record");
+  if (voidKind === "growth") {
+    const g = growthList().find(x => x.id === voidTargetId);
+    if (!g || g.voided) return;
+    logEvent("void", nameOf(identity) + " flagged the " + fmtShort(g.on) + " growth entry as a mistake (" + reason + ")", { target: g.id, reason });
+  } else {
+    const p = (data.poops || {})[voidTargetId];
+    if (!p) return;
+    store.set("poops/" + voidTargetId + "/voided", { by: identity, at: store.now(), reason });
+    logEvent("void", nameOf(identity) + " flagged a poo entry from " + fmtDateTime(p.at) + " as a mistake (" + reason + ")");
+  }
+  showSnack("Entry flagged. It stays visible in the record.");
 };
 
 /* ── Custody ── */
@@ -1220,7 +1310,7 @@ $("req-save").onclick = () => {
   });
   logEvent("request", "Adrian delivered a request from " + nameOf(identity) + ": “" + title + "”");
   $("dlg-new-req").hidden = true;
-  showSnack("Adrian is on it 🤖 — delivered to " + otherParentName());
+  showSnack("Adrian is on it 🦖 — delivered to " + otherParentName());
   openRequest(id);
 };
 function openRequest(id) {
@@ -1248,99 +1338,252 @@ $("req-send-reply").onclick = () => {
   $("req-reply").value = "";
 };
 
-/* ── Photos ──
-   Metadata + small thumbnails sync into the grid; the full-size image is
-   stored separately and fetched only when a photo is opened. Photos are
-   create-once and attributed; flagging hides one from the grid but the
-   record (and a History entry) remains. */
-let photosMeta = {};
-let photosWatched = false;
-let pendingPhoto = null;
-let openPhotoId = null;
-function watchPhotos() {
-  if (photosWatched || !store.watchTop) return;
-  photosWatched = true;
-  store.watchTop("photos", v => { photosMeta = v || {}; renderPhotos(); });
+/* ── Growth (height & weight) ──
+   Measurements live in the append-only event feed as type "growth"
+   (kg / cm, plus the measured date), so the database rules already cover
+   them. A mistake is flagged by a later "void" event naming its target. */
+let unit = "us";
+try { if (localStorage.getItem("carelog-unit") === "metric") unit = "metric"; } catch (e) {}
+const LB = 0.45359237, INCH = 2.54, MONTH_MS = 30.4375 * 864e5;
+const METRIC = {
+  h: { key: "cm", name: "Height", us: "in", metric: "cm", per: INCH, lo: 40, hi: 230, than: "taller" },
+  w: { key: "kg", name: "Weight", us: "lb", metric: "kg", per: LB, lo: 2, hi: 200, than: "heavier" }
+};
+const inUnit = (k, v) => unit === "us" ? v / METRIC[k].per : v;
+const unitOf = k => METRIC[k][unit];
+const num1 = v => String(Math.round(v * 10) / 10);
+const fmtVal = (k, v) => num1(inUnit(k, v)) + " " + unitOf(k);
+const dayDate = ds => { const [y, m, d] = ds.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const fmtShort = ds => dayDate(ds).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+function feetInches(cm) {
+  const t = Math.round(cm / INCH * 10) / 10, ft = Math.floor(t / 12);
+  return ft + " ft " + num1(t - ft * 12) + " in";
 }
-function renderPhotos() {
-  if (currentView !== "photos") return;
-  const list = Object.entries(photosMeta).map(([id, p]) => ({ id, ...p }))
-    .filter(p => !p.removed).sort((a, b) => b.at - a.at);
-  $("photos-empty").hidden = list.length > 0;
-  $("photo-grid").innerHTML = list.map(p =>
-    '<button class="photo-cell" data-photo="' + p.id + '">' +
-    '<img src="' + esc(p.thumb) + '" alt="' + esc(p.caption || "photo") + '">' +
-    '<span class="ph-by">' + esc(nameOf(p.by)) + " · " + fmtDate(p.at) + "</span></button>").join("");
-  $("photo-grid").querySelectorAll("[data-photo]").forEach(b => { b.onclick = () => openPhoto(b.dataset.photo); });
+function growthList() {
+  const voids = {};
+  eventList().forEach(e => { if (e.type === "void" && e.target) voids[e.target] = e; });
+  return eventList().filter(e => e.type === "growth" && /^\d{4}-\d\d-\d\d$/.test(e.on))
+    .map(e => ({ ...e, voided: voids[e.id] || null }))
+    .sort((a, b) => a.on === b.on ? b.at - a.at : (a.on < b.on ? 1 : -1));
 }
-function shrinkImage(img, maxDim, q, maxLen) {
-  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-  const c = document.createElement("canvas");
-  c.width = Math.max(1, Math.round(img.width * scale));
-  c.height = Math.max(1, Math.round(img.height * scale));
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  let out = c.toDataURL("image/jpeg", q);
-  while (out.length > maxLen && q > 0.35) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+
+/* CDC 2000 growth charts, boys 2–20 years: [L, M, S] by age in months
+   (cdc.gov/growthcharts statage.csv and wtage.csv). h = cm, w = kg. */
+const CDC_AGES = [24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99,102,105,108,111,114,117,120,126,132,138,144,150,156,162,168,174,180,186,192,198,204,210,216,222,228,234,240];
+const CDC_BOYS = {
+  h: [[0.9415,86.452,0.04032],[0.6101,88.799,0.04078],[0.2306,90.981,0.04096],[-0.077,93.027,0.04088],[-0.3474,94.96,0.04059],[-0.0644,96.86,0.04064],[0.2746,98.701,0.04082],[0.5595,100.485,0.04104],[0.7929,102.224,0.0413],[0.9771,103.927,0.04159],[1.1145,105.604,0.0419],[1.2079,107.26,0.04222],[1.2607,108.902,0.04254],[1.2768,110.534,0.04285],[1.2606,112.159,0.04313],[1.2166,113.778,0.0434],[1.1501,115.392,0.04364],[1.0665,117,0.04385],[0.9714,118.601,0.04404],[0.8705,120.191,0.04421],[0.7697,121.769,0.04438],[0.6743,123.33,0.04454],[0.5891,124.871,0.04471],[0.5177,126.388,0.04489],[0.4629,127.878,0.04509],[0.426,129.337,0.04532],[0.4066,130.763,0.04557],[0.4033,132.155,0.04586],[0.4131,133.511,0.04616],[0.4324,134.833,0.04649],[0.4568,136.122,0.04684],[0.4816,137.382,0.04719],[0.5026,138.619,0.04755],[0.519,141.055,0.04825],[0.4918,143.521,0.04889],[0.4387,146.138,0.04945],[0.4188,149.05,0.04991],[0.5169,152.368,0.05025],[0.7868,156.087,0.05034],[1.1956,160.021,0.04998],[1.6358,163.838,0.04905],[1.9929,167.208,0.04764],[2.1955,169.94,0.04602],[2.2289,172.009,0.04448],[2.1258,173.506,0.04318],[1.9441,174.558,0.04218],[1.7413,175.29,0.04146],[1.5572,175.801,0.04097],[1.4105,176.16,0.04066],[1.3044,176.417,0.04049],[1.2338,176.604,0.0404],[1.1907,176.744,0.04036],[1.1673,176.849,0.04037]],
+  w: [[-0.2062,12.671,0.10813],[-0.281,13.086,0.10851],[-0.3797,13.493,0.10923],[-0.4912,13.905,0.11027],[-0.6032,14.33,0.11162],[-0.7056,14.775,0.11326],[-0.7917,15.24,0.11516],[-0.859,15.726,0.11727],[-0.9084,16.231,0.11956],[-0.9428,16.753,0.12198],[-0.9664,17.289,0.12446],[-0.9835,17.836,0.12697],[-0.998,18.393,0.12947],[-1.0133,18.956,0.13191],[-1.0316,19.526,0.13429],[-1.0545,20.101,0.13658],[-1.0824,20.681,0.13878],[-1.1152,21.266,0.14091],[-1.1518,21.857,0.14297],[-1.1907,22.456,0.14499],[-1.23,23.065,0.147],[-1.2675,23.685,0.14903],[-1.3011,24.319,0.15112],[-1.3288,24.97,0.15329],[-1.3491,25.639,0.15558],[-1.3609,26.33,0.15801],[-1.3637,27.044,0.16058],[-1.3575,27.784,0.16331],[-1.3426,28.551,0.16617],[-1.3197,29.348,0.16915],[-1.2899,30.177,0.17221],[-1.2542,31.039,0.17532],[-1.2138,31.936,0.17842],[-1.1234,33.839,0.18437],[-1.0273,35.895,0.18963],[-0.9324,38.107,0.19377],[-0.8439,40.471,0.19644],[-0.7662,42.975,0.19745],[-0.7028,45.591,0.19678],[-0.6571,48.285,0.19458],[-0.6329,51.005,0.19114],[-0.6337,53.692,0.18683],[-0.6621,56.281,0.18207],[-0.7176,58.709,0.17728],[-0.7949,60.921,0.17281],[-0.883,62.88,0.16895],[-0.9669,64.57,0.16586],[-1.0312,65.999,0.1636],[-1.0649,67.198,0.16203],[-1.063,68.221,0.16095],[-1.0274,69.123,0.16019],[-0.9695,69.935,0.15998],[-0.9165,70.598,0.16148]]
+};
+function birthday() { return (data.settings && data.settings.birthday) || ""; }
+function ageMonths(date) { return (date - dayDate(birthday())) / MONTH_MS; }
+function lms(k, age) {
+  const last = CDC_AGES.length - 1;
+  if (!(age >= CDC_AGES[0] && age <= CDC_AGES[last])) return null;
+  let i = 0;
+  while (i < last - 1 && CDC_AGES[i + 1] < age) i++;
+  const t = (age - CDC_AGES[i]) / (CDC_AGES[i + 1] - CDC_AGES[i]), a = CDC_BOYS[k][i], b = CDC_BOYS[k][i + 1];
+  return a.map((v, j) => v + t * (b[j] - v));
+}
+function zScore(k, v, age) { const c = lms(k, age); return c && (Math.pow(v / c[1], c[0]) - 1) / (c[0] * c[2]); }
+function valueAt(k, z, age) {
+  const c = lms(k, age), base = c && 1 + c[0] * c[2] * z;
+  return base > 0 ? c[1] * Math.pow(base, 1 / c[0]) : null;
+}
+function pctOf(z) { // normal CDF, Abramowitz & Stegun 26.2.17
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const p = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) *
+    t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return 100 * (z >= 0 ? 1 - p : p);
+}
+function pctText(z) {
+  const p = pctOf(z);
+  if (p < 1) return "below 1st percentile";
+  if (p >= 99) return "99th percentile or above";
+  const n = Math.round(Math.min(98, p)), s = n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
+  return n + s + " percentile";
+}
+/* Oldest-first points for one measurement, one per day (latest entry wins) */
+function series(k) {
+  const byDay = {};
+  growthList().filter(g => !g.voided && g[METRIC[k].key] > 0).reverse().forEach(g => { byDay[g.on] = { on: g.on, v: g[METRIC[k].key] }; });
+  return Object.values(byDay).map(p => {
+    const age = birthday() ? ageMonths(dayDate(p.on)) : null;
+    return { ...p, t: +dayDate(p.on), age, z: age == null ? null : zScore(k, p.v, age) };
+  });
+}
+/* Next two birthdays, if he stays on the percentile of his latest measurement */
+function upcomingBirthdays() {
+  const b = dayDate(birthday()), out = [];
+  for (let n = 1; out.length < 2 && n < 21; n++) {
+    const d = new Date(b.getFullYear() + n, b.getMonth(), b.getDate(), 12);
+    if (d > new Date()) out.push({ n, d });
+  }
   return out;
 }
-$("btn-add-photo").onclick = () => { if (ensureIdentity()) $("photo-file").click(); };
-$("photo-file").onchange = () => {
-  const f = $("photo-file").files[0];
-  $("photo-file").value = "";
-  if (!f) return;
-  const url = URL.createObjectURL(f);
-  const img = new Image();
-  img.onload = () => {
-    URL.revokeObjectURL(url);
-    pendingPhoto = {
-      full: shrinkImage(img, 1280, 0.75, 200000),
-      thumb: shrinkImage(img, 320, 0.6, 30000)
-    };
-    $("photo-preview").src = pendingPhoto.full;
-    $("photo-caption").value = "";
-    $("dlg-add-photo").hidden = false;
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); showSnack("Couldn't read that image — try a different one"); };
-  img.src = url;
-};
-$("photo-save").onclick = () => {
-  if (!pendingPhoto) { $("dlg-add-photo").hidden = true; return; }
-  const caption = $("photo-caption").value.trim();
-  const id = store.pushTop("photos", {
-    by: identity, at: store.now(), recordedAt: store.serverTs(),
-    caption: caption || null, thumb: pendingPhoto.thumb
+
+function renderGrowth() {
+  document.querySelectorAll("#unit-seg button").forEach(b => {
+    b.classList.toggle("sel", b.dataset.unit === unit);
+    b.setAttribute("aria-pressed", b.dataset.unit === unit);
   });
-  if (id) store.setTop("photofull/" + id, { data: pendingPhoto.full });
-  logEvent("photo", nameOf(identity) + " added a photo" + (caption ? " — “" + caption + "”" : ""));
-  pendingPhoto = null;
-  $("dlg-add-photo").hidden = true;
-  showSnack("Photo added 📷");
-};
-function openPhoto(id) {
-  const p = photosMeta[id];
-  if (!p) return;
-  openPhotoId = id;
-  $("photo-view-img").src = p.thumb;
-  $("photo-view-caption").textContent = p.caption || "";
-  $("photo-view-meta").textContent = "Added by " + nameOf(p.by) + " · " + fmtDateTime(p.at);
-  $("dlg-photo").hidden = false;
-  store.getTop("photofull/" + id).then(v => {
-    if (v && v.data && openPhotoId === id && !$("dlg-photo").hidden) $("photo-view-img").src = v.data;
+  const S = { h: series("h"), w: series("w") };
+  const lastOf = k => S[k][S[k].length - 1];
+  [["h", "gn-height"], ["w", "gn-weight"]].forEach(([k, id]) => {
+    const p = lastOf(k);
+    $(id).innerHTML = p ? num1(inUnit(k, p.v)) + " <small>" + unitOf(k) + "</small>" : "—";
+    $(id + "-sub").textContent = !p ? "Not logged yet"
+      : p.z != null ? pctText(p.z)
+      : k === "h" && unit === "us" ? feetInches(p.v) : fmtShort(p.on);
+  });
+
+  const hasBday = !!birthday(), any = S.h.length + S.w.length > 0;
+  $("growth-bday").hidden = hasBday;
+  $("growth-source").hidden = !(hasBday && any);
+  $("growth-charts").innerHTML = ["h", "w"].filter(k => S[k].length).map(k => {
+    const p = lastOf(k), pct = p.z == null ? null : pctOf(p.z);
+    const line = pct == null ? "Last measured " + fmtShort(p.on)
+      : pct < 1 || pct >= 99 ? "Measured " + fmtShort(p.on)
+      : METRIC[k].than[0].toUpperCase() + METRIC[k].than.slice(1) + " than about " + Math.round(Math.min(98, pct)) + " of 100 boys his age";
+    return '<div class="card"><h2>' + METRIC[k].name + '</h2><p class="gp-note">' + line + "</p>" +
+      '<svg class="growth-chart" id="chart-' + k + '" role="img" aria-label="' + METRIC[k].name + " over time, latest " + fmtVal(k, p.v) + '"></svg>' +
+      '<div class="chart-key"><span><i class="k-line"></i>Measured</span>' +
+      (p.z == null ? "" : '<span><i class="k-dash"></i>Projected</span><span><i class="k-band"></i>3rd to 97th percentile</span>') + "</div></div>";
+  }).join("");
+  if (currentView === "growth") ["h", "w"].forEach(k => { if (S[k].length) drawChart(k, S[k]); });
+
+  const next = hasBday ? upcomingBirthdays() : [];
+  const proj = (k, d) => { const p = lastOf(k), v = p && p.z != null && valueAt(k, p.z, ageMonths(d)); return v ? "about " + fmtVal(k, v) : "—"; };
+  const showNext = next.length > 0 && ["h", "w"].some(k => lastOf(k) && lastOf(k).z != null);
+  $("growth-next").hidden = !showNext;
+  if (showNext) {
+    $("growth-next").innerHTML = "<h2>Where he's heading</h2>" +
+      '<p class="gp-note">An estimate, if he keeps growing along his current percentile.</p>' +
+      '<table class="proj"><thead><tr><th></th><th>Height</th><th>Weight</th></tr></thead><tbody>' +
+      next.map(b => "<tr><th>Turning " + b.n + "<small>" + b.d.toLocaleDateString([], { month: "short", year: "numeric" }) + "</small></th><td>" +
+        proj("h", b.d) + "</td><td>" + proj("w", b.d) + "</td></tr>").join("") + "</tbody></table>";
+  }
+
+  const list = growthList();
+  $("growth-list").innerHTML = !list.length
+    ? '<div class="empty"><svg class="dino-ic"><use href="#d-longneck"/></svg>No measurements yet.<br>Log the first one to start his growth chart.</div>'
+    : '<div class="card"><h2>All measurements</h2>' + list.map(g =>
+        '<div class="list-item' + (g.voided ? " voided" : "") + '"><div class="li-body">' +
+        '<div class="li-title">' + [g.cm > 0 && fmtVal("h", g.cm), g.kg > 0 && fmtVal("w", g.kg)].filter(Boolean).join(", ") + "</div>" +
+        '<div class="li-sub">' + fmtShort(g.on) + ", logged by " + esc(nameOf(g.by)) + (g.note ? "<br>" + esc(g.note) : "") +
+        (g.voided ? '<br><span style="color:var(--error)">flagged: ' + esc(g.voided.reason) + "</span>" : "") + "</div></div>" +
+        (g.voided ? "" : '<button class="icon-btn" data-gvoid="' + esc(g.id) + '" aria-label="Flag as mistake"><svg class="mi sm"><use href="#i-flag"/></svg></button>') +
+        "</div>").join("") + "</div>";
+  $("growth-list").querySelectorAll("[data-gvoid]").forEach(b => {
+    b.onclick = () => { if (ensureIdentity()) openVoid(b.dataset.gvoid, "growth"); };
   });
 }
-$("photo-flag").onclick = () => {
-  const p = photosMeta[openPhotoId];
-  if (!p || !ensureIdentity()) return;
-  store.setTop("photos/" + openPhotoId + "/removed", { by: identity, at: store.now(), reason: "flagged" });
-  logEvent("photo", nameOf(identity) + " flagged a photo added by " + nameOf(p.by) + (p.caption ? " (“" + p.caption + "”)" : ""));
-  $("dlg-photo").hidden = true;
-  showSnack("Photo hidden from the grid — noted in History");
+
+function drawChart(k, pts) {
+  const svg = $("chart-" + k), W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const L = 36, R = 40, T = 22, B = 28, last = pts[pts.length - 1];
+  const projected = last.z != null;
+  const t0 = Math.min(pts[0].t, last.t - 4 * MONTH_MS), t1 = last.t + (projected ? 12 : 1) * MONTH_MS;
+  const curve = z => {
+    const out = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = t0 + (t1 - t0) * i / 24, v = valueAt(k, z, ageMonths(t));
+      if (v) out.push({ t, v: inUnit(k, v) });
+    }
+    return out;
+  };
+  const band = projected ? { lo: curve(-1.881), mid: curve(0), hi: curve(1.881) } : null;
+  const future = [];
+  if (projected) for (let i = 0; i <= 12; i++) {
+    const t = last.t + i * MONTH_MS, v = valueAt(k, last.z, ageMonths(t));
+    if (v) future.push({ t, v: inUnit(k, v) });
+  }
+  const mine = pts.map(p => ({ t: p.t, v: inUnit(k, p.v) }));
+  const vals = mine.concat(future, band ? band.lo.concat(band.hi) : []).map(p => p.v);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 2) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const path = a => a.map((p, i) => (i ? "L" : "M") + x(p.t).toFixed(1) + " " + y(p.v).toFixed(1)).join("");
+  let s = "";
+  for (let v = lo; v <= hi + step / 2; v += step)
+    s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' +
+      '<text x="' + (L - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + num1(v) + "</text>";
+  if (band && band.lo.length > 1) {
+    s += '<path class="band" d="' + path(band.lo) + "L" + path(band.hi.slice().reverse()).slice(1) + 'Z"/><path class="mid" d="' + path(band.mid) + '"/>';
+    [["97th", band.hi], ["50th", band.mid], ["3rd", band.lo]].forEach(([n, a]) => {
+      s += '<text x="' + (W - R + 5) + '" y="' + (y(a[a.length - 1].v) + 4) + '">' + n + "</text>";
+    });
+  }
+  // Age ticks when the birthday is known, otherwise the first and last dates
+  if (birthday()) {
+    const b = dayDate(birthday()), every = (t1 - t0) / MONTH_MS > 36 ? 12 : 6;
+    for (let m = every; m <= 240; m += every) {
+      const t = +new Date(b.getFullYear(), b.getMonth() + m, b.getDate(), 12);
+      if (t < t0 || t > t1 || x(t) < L + 8 || x(t) > W - R + 4) continue;
+      s += '<text x="' + x(t) + '" y="' + (H - 7) + '" text-anchor="middle">' + (m % 12 ? Math.floor(m / 12) + "½" : "Age " + m / 12) + "</text>";
+    }
+  } else {
+    s += '<text x="' + L + '" y="' + (H - 7) + '">' + fmtShort(dateStr(new Date(t0))) + "</text>" +
+      '<text x="' + (W - R) + '" y="' + (H - 7) + '" text-anchor="end">' + fmtShort(dateStr(new Date(t1))) + "</text>";
+  }
+  if (future.length > 1) s += '<path class="future" d="' + path(future) + '"/>';
+  if (mine.length > 1) s += '<path class="mine" d="' + path(mine) + '"/>';
+  mine.forEach((p, i) => {
+    const r = i === mine.length - 1 ? 13 : 9;
+    s += '<circle class="halo" cx="' + x(p.t) + '" cy="' + y(p.v) + '" r="' + r + '"/>' +
+      '<use class="foot" href="#d-foot" x="' + (x(p.t) - r * .8) + '" y="' + (y(p.v) - r * .8) + '" width="' + r * 1.6 + '" height="' + r * 1.6 + '"/>';
+  });
+  svg.innerHTML = s;
+}
+window.addEventListener("resize", () => { if (currentView === "growth") renderGrowth(); });
+
+document.querySelectorAll("#unit-seg button").forEach(b => {
+  b.onclick = () => {
+    unit = b.dataset.unit;
+    try { localStorage.setItem("carelog-unit", unit); } catch (e) {}
+    renderAll();
+  };
+});
+$("btn-add-bday").onclick = () => $("btn-settings").click();
+$("btn-log-growth").onclick = () => {
+  if (!ensureIdentity()) return;
+  $("growth-height-label").textContent = "Height (" + unitOf("h") + ")";
+  $("growth-weight-label").textContent = "Weight (" + unitOf("w") + ")";
+  ["growth-height", "growth-weight", "growth-note"].forEach(id => { $(id).value = ""; });
+  $("growth-err").textContent = "";
+  $("growth-date").value = $("growth-date").max = todayStr();
+  $("dlg-growth").hidden = false;
+};
+$("growth-save").onclick = () => {
+  const err = m => { $("growth-err").textContent = m; };
+  const out = {};
+  for (const [k, id] of [["h", "growth-height"], ["w", "growth-weight"]]) {
+    const raw = $(id).value.trim().replace(",", ".");
+    if (!raw) continue;
+    const M = METRIC[k], v = Number(raw) * (unit === "us" ? M.per : 1);
+    if (!(v >= M.lo && v <= M.hi)) return err("That " + M.name.toLowerCase() + " doesn't look right. Enter it in " + (unitOf(k) === "in" ? "inches" : unitOf(k)) + ".");
+    out[M.key] = Math.round(v * 1000) / 1000;
+  }
+  if (!out.cm && !out.kg) return err("Enter a height, a weight, or both.");
+  const on = $("growth-date").value;
+  if (!on || on > todayStr()) return err("Pick the day he was measured, today or earlier.");
+  if (birthday() && on < birthday()) return err("That date is before his birthday.");
+  const parts = [out.cm && fmtVal("h", out.cm), out.kg && fmtVal("w", out.kg)].filter(Boolean).join(", ");
+  logEvent("growth", nameOf(identity) + " logged growth: " + parts + (on === todayStr() ? "" : " (measured " + fmtShort(on) + ")"),
+    { on, cm: out.cm || null, kg: out.kg || null, note: $("growth-note").value.trim() || null });
+  $("dlg-growth").hidden = true;
+  showSnack("Growth saved");
 };
 
 /* ── Settings ── */
 $("btn-settings").onclick = () => {
   const n = names();
   $("set-child").value = childName();
+  $("set-bday").value = birthday();
+  $("set-bday").max = todayStr();
   $("set-a").value = n.A; $("set-b").value = n.B;
   const email = store.authApi && store.authApi.email();
   $("settings-identity-line").textContent = identity
@@ -1357,8 +1600,9 @@ $("settings-save").onclick = () => {
   const A = $("set-a").value.trim() || "Mom";
   const B = $("set-b").value.trim() || "Dad";
   const child = $("set-child").value.trim();
-  if (A !== n.A || B !== n.B || child !== oldChild) {
-    store.set("settings", { names: { A, B }, child: child || null });
+  const bday = $("set-bday").value;
+  if (A !== n.A || B !== n.B || child !== oldChild || bday !== birthday()) {
+    store.set("settings", { names: { A, B }, child: child || null, birthday: bday || null });
     if (identity) logEvent("settings", nameOf(identity) + " updated names/settings");
   }
   $("dlg-settings").hidden = true;
@@ -1372,15 +1616,17 @@ $("btn-switch-identity").onclick = () => {
 };
 
 /* ── Navigation ── */
+[["tile-custody", "calendar"], ["tile-poops", "calendar"], ["tile-requests", "requests"], ["tile-growth", "growth"]]
+  .forEach(([id, v]) => { $(id).onclick = () => switchView(v); });
 document.querySelectorAll(".nav-item").forEach(btn => {
   btn.onclick = () => switchView(btn.dataset.view);
 });
 function switchView(v) {
   currentView = v;
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-  ["home", "calendar", "requests", "photos", "history"].forEach(name => { $("view-" + name).hidden = name !== v; });
+  ["home", "calendar", "requests", "growth", "history"].forEach(name => { $("view-" + name).hidden = name !== v; });
   $("fab-new-req").hidden = v !== "requests";
-  if (v === "photos") watchPhotos();
+  window.scrollTo(0, 0);
   renderAll();
 }
 
@@ -1402,7 +1648,7 @@ function renderAll() {
   renderHome();
   renderCalendar();
   renderRequests();
-  renderPhotos();
+  renderGrowth();
   renderHistory();
   if (openDayStr && !$("dlg-day").hidden) renderDaySheet();
   if (openReqId && !$("dlg-req").hidden) renderRequestDetail();
@@ -1411,9 +1657,10 @@ function renderAll() {
 function renderHeader() {
   const c = childName();
   document.querySelectorAll(".child-ref").forEach(el => { el.textContent = c || "your son"; });
+  document.querySelectorAll(".child-poss").forEach(el => { el.textContent = c ? c + "'s" : "your son's"; });
   $("app-title").textContent = c ? c + "'s Care Log" : "Care Log";
   const who = identity ? " · you are " + nameOf(identity) : "";
-  $("app-subtitle").textContent = "Shared co-parenting tracker" + who;
+  $("app-subtitle").textContent = "Shared tracker" + who;
   const badge = $("mode-badge");
   badge.textContent = store.mode === "live" ? "SHARED" : "DEMO";
   badge.classList.toggle("live", store.mode === "live");
@@ -1424,27 +1671,26 @@ function renderHome() {
   const last = poops[0];
   if (last) {
     $("hero-elapsed").textContent = fmtElapsed(Date.now() - last.at);
-    $("hero-detail").textContent = "Logged by " + nameOf(last.by) + " · " + fmtDateTime(last.at) +
-      (last.note ? " · “" + last.note + "”" : "");
+    $("hero-detail").textContent = "Logged by " + nameOf(last.by) + "\n" + fmtDateTime(last.at) +
+      (last.note ? "\n“" + last.note + "”" : "");
   } else {
     $("hero-elapsed").textContent = "—";
     $("hero-detail").textContent = "No poos logged yet. Tap the button when it happens!";
   }
 
-  // Today card
   const ds = todayStr();
   const cust = (data.custody || {})[ds];
-  const n = names();
-  let html = "";
-  if (cust && cust.parent) {
-    html += '<span class="chip ' + (cust.parent === "A" ? "pa" : "pb") + '">' +
-      '🧒 With ' + esc(nameOf(cust.parent)) + " today</span>";
-  } else {
-    html += '<span class="chip">Custody not set for today</span>';
-  }
+  const who = cust && cust.parent;
+  $("tile-custody").className = "tile" + (who ? (who === "A" ? " pa" : " pb") : "");
+  $("tile-custody").innerHTML = who
+    ? '<svg class="dino-ic"><use href="#' + DINO[who] + '"/></svg><span class="tile-label">With ' + esc(nameOf(who)) + " today</span>"
+    : '<svg class="mi"><use href="#i-calendar"/></svg><span class="tile-label">Set whose day it is</span>';
   const todayPoops = poops.filter(p => dateStr(new Date(p.at)) === ds);
-  html += '<span class="chip">💩 ' + todayPoops.length + " today</span>";
-  $("today-content").innerHTML = html;
+
+  const h = series("h").pop(), w = series("w").pop();
+  $("tile-growth").innerHTML = '<svg class="mi"><use href="#i-ruler"/></svg><span class="gs-main">' + (h || w
+    ? '<span class="disp">' + [h && fmtVal("h", h.v), w && fmtVal("w", w.v)].filter(Boolean).join(", ") + '</span><br><span class="gs-sub">Latest height and weight</span>'
+    : '<span class="disp">Log his height and weight</span>') + '</span><svg class="mi" style="color:inherit"><use href="#i-chevron-right"/></svg>';
 
   // Stats
   $("stat-today").textContent = todayPoops.length;
@@ -1453,13 +1699,14 @@ function renderHome() {
   $("stat-open-req").textContent = requestList().filter(r => r.status !== "done").length;
 
   // Recent activity
-  const ev = eventList().slice(0, 4);
+  const ev = eventList().slice(0, 3);
   $("home-recent").innerHTML = ev.length
     ? ev.map(e => renderEventItem(e)).join("")
     : '<div class="empty" style="padding:12px">Nothing yet — activity from both parents shows up here.</div>';
 }
 
-const EVENT_ICONS = { poop: "💩", custody: "🏠", request: "🤖", void: "🚩", settings: "⚙️", identity: "👤", photo: "📷" };
+const DINO = { A: "d-longneck", B: "d-trike" };
+const EVENT_ICONS = { poop: "💩", custody: "🏠", request: "🦖", void: "🚩", settings: "⚙️", identity: "👤", photo: "📷", growth: "📏" };
 function renderEventItem(e) {
   return '<div class="list-item">' +
     '<div class="li-icon">' + (EVENT_ICONS[e.type] || "📌") + "</div>" +
@@ -1498,8 +1745,8 @@ function renderCalendar() {
     cell.onclick = () => openDay(cell.dataset.day);
   });
   $("cal-legend").innerHTML =
-    '<span class="chip pa"><span class="dot" style="background:var(--on-primary-container)"></span>' + esc(n.A) + "'s day</span>" +
-    '<span class="chip pb"><span class="dot" style="background:var(--on-tertiary-container)"></span>' + esc(n.B) + "'s day</span>" +
+    '<span class="chip pa"><svg class="dino-ic"><use href="#d-longneck"/></svg>' + esc(n.A) + "'s day</span>" +
+    '<span class="chip pb"><svg class="dino-ic"><use href="#d-trike"/></svg>' + esc(n.B) + "'s day</span>" +
     '<span class="chip">💩 = poo logged</span>';
 }
 
@@ -1547,14 +1794,14 @@ function renderRequests() {
         const lastMsg = updates.filter(u => u.kind === "msg").pop();
         return '<button class="card" data-req="' + r.id + '" style="width:100%;text-align:left;display:block">' +
           '<div style="display:flex;align-items:center;gap:10px;justify-content:space-between">' +
-          '<div style="font-size:1rem;font-weight:500;font-family:\'Google Sans\',Roboto,sans-serif">' + esc(r.title) + "</div>" +
-          '<span class="chip ' + s[1] + '" style="height:26px">' + s[0] + "</span></div>" +
+          '<div style="font-size:1.0625rem" class="disp">' + esc(r.title) + "</div>" +
+          '<span class="chip ' + s[1] + '" style="min-height:28px">' + s[0] + "</span></div>" +
           '<div style="font-size:.8125rem;color:var(--on-surface-variant);margin-top:6px">' +
           "From " + esc(nameOf(r.by)) + ", via Adrian · " + fmtDateTime(r.at) +
           (lastMsg ? "<br>Last reply (" + esc(nameOf(lastMsg.by)) + "): " + esc(lastMsg.text.slice(0, 80)) : "") +
           "</div></button>";
       }).join("")
-    : '<div class="empty"><span class="em">🤖</span>No requests yet.<br>Tap “Ask Adrian” for schedule changes, swaps, supplies — anything either of you needs.</div>';
+    : '<div class="empty"><span class="em">🦖</span>No requests yet.<br>Tap “Ask Adrian” for schedule changes, swaps, supplies — anything either of you needs.</div>';
   $("req-list").querySelectorAll("[data-req]").forEach(b => { b.onclick = () => openRequest(b.dataset.req); });
 }
 
@@ -1563,9 +1810,9 @@ function renderRequestDetail() {
   if (!r) { $("dlg-req").hidden = true; return; }
   $("req-d-title").textContent = r.title;
   $("req-d-sub").textContent = "From " + nameOf(r.by) + ", delivered by Adrian · " + fmtDateTime(r.at);
-  const avatar = '<span class="adrian-avatar" style="width:32px;height:32px"><svg class="mi" style="width:18px;height:18px"><use href="#i-robot"/></svg></span>';
+  const avatar = '<span class="adrian-avatar s"><svg class="mi"><use href="#i-adrian"/></svg></span>';
   let html = '<div class="chat">';
-  html += '<div class="bubble adrian by-' + (r.by === "A" ? "a" : "b") + '">' + avatar + '<div style="min-width:0">' +
+  html += '<div class="bubble by-' + (r.by === "A" ? "a" : "b") + '">' + avatar + '<div style="min-width:0">' +
     '<div class="meta">Adrian · ' + fmtDateTime(r.at) + "</div>" +
     "Hi! " + esc(nameOf(r.by)) + " asked me to pass this along:" +
     '<div class="quote">' + esc(r.title) + (r.note ? '<div style="font-weight:400;margin-top:4px">' + esc(r.note) + "</div>" : "") + "</div>" +
@@ -1573,14 +1820,14 @@ function renderRequestDetail() {
   const updates = Object.values(r.updates || {}).sort((a, b) => a.at - b.at);
   updates.forEach(u => {
     if (u.kind === "msg") {
-      html += '<div class="bubble adrian by-' + (u.by === "A" ? "a" : "b") + '">' + avatar + '<div style="min-width:0">' +
+      html += '<div class="bubble by-' + (u.by === "A" ? "a" : "b") + '">' + avatar + '<div style="min-width:0">' +
         '<div class="meta">Adrian · ' + fmtDateTime(u.at) + "</div>" +
         esc(nameOf(u.by)) + " replies:" +
         '<div class="quote" style="font-weight:400">' + esc(u.text) + "</div>" +
         "</div></div>";
     } else if (u.kind === "status") {
       const label = { open: "reopened this request", ack: "acknowledged this request", done: "marked this request done" }[u.status] || u.status;
-      html += '<div class="bubble adrian sys"><div class="meta">Adrian · ' + fmtDateTime(u.at) + "</div>" +
+      html += '<div class="bubble sys"><div class="meta">Adrian · ' + fmtDateTime(u.at) + "</div>" +
         esc(nameOf(u.by)) + " " + label + ".</div>";
     }
   });
@@ -1594,7 +1841,7 @@ function renderRequestDetail() {
 function renderHistory() {
   const ev = eventList();
   if (!ev.length) {
-    $("history-list").innerHTML = '<div class="empty"><span class="em">📜</span>The full, permanent record of everything both parents do in this app.</div>';
+    $("history-list").innerHTML = '<div class="empty"><svg class="dino-ic"><use href="#d-longneck"/></svg>The full, permanent record of everything both parents do in this app.</div>';
     return;
   }
   let html = "", lastDay = "";
