@@ -6,7 +6,8 @@ A transparent co-parenting tracker for both parents:
 - **Custody calendar** — month view showing whose day it is, plus poo markers
 - **Requests** — swaps, supplies, pickups, with acknowledge/done statuses
 - **Growth** — height and weight log with trend charts, CDC percentiles
-  for boys, and projections for the next two birthdays
+  for boys, and projections for the next two birthdays; a whole list
+  can be pasted in at once
 - **History** — a permanent, append-only feed of everything both parents do
 
 ## Design principles (read this first)

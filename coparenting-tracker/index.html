@@ -446,6 +446,13 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* ═══ Growth charts ═══ */
+.bulk-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: .9375rem; font-weight: 600; border-bottom: 1px solid var(--outline-variant); }
+.bulk-row span { overflow-wrap: anywhere; }
+.bulk-row small { display: block; font-size: .8125rem; font-weight: 400; color: var(--on-surface-variant); }
+.bulk-row.skip { color: var(--on-surface-variant); }
+.bulk-row.bad { color: var(--error); }
+#bulk-preview { margin-bottom: 12px; }
+.growth-chart .dot { fill: var(--primary); }
 .gp-note { font-size: .875rem; color: var(--on-surface-variant); margin: -4px 0 8px; }
 .growth-chart { display: block; width: 100%; height: 230px; }
 .growth-chart text { font: 600 13px "Nunito", system-ui, sans-serif; fill: var(--on-surface-variant); }
@@ -731,6 +738,23 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   </div>
 </div>
 
+<!-- ═══ Add several measurements dialog ═══ -->
+<div class="scrim" id="dlg-bulk" hidden>
+  <div class="dialog">
+    <h2>Add several</h2>
+    <div class="field">
+      <label for="bulk-text">One measurement per line, date first</label>
+      <textarea id="bulk-text" rows="7" autocapitalize="off" spellcheck="false" placeholder="Nov 29 33.4 lb&#10;5/2026 39.2 in"></textarea>
+    </div>
+    <div id="bulk-preview" aria-live="polite"></div>
+    <p class="dlg-body">A number with no unit counts as weight in <span id="bulk-unit">lb</span>. Entries are permanent, so check the list first.</p>
+    <div class="dlg-actions">
+      <button class="btn text" data-close="dlg-bulk">Cancel</button>
+      <button class="btn filled" id="bulk-save" disabled>Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ Log growth dialog ═══ -->
 <div class="scrim" id="dlg-growth" hidden>
   <div class="dialog">
@@ -743,6 +767,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
     <div class="field"><label for="growth-note">Note (optional)</label><input type="text" id="growth-note" placeholder="e.g. at the doctor, shoes off"></div>
     <div class="form-err" id="growth-err" role="alert"></div>
     <p class="dlg-body">Fill in one or both. Entries are permanent, so check the numbers first.</p>
+    <button class="btn text" id="btn-growth-bulk" style="padding:0;margin-top:8px">Add several at once</button>
     <div class="dlg-actions">
       <button class="btn text" data-close="dlg-growth">Cancel</button>
       <button class="btn filled" id="growth-save">Save</button>
@@ -1347,7 +1372,7 @@ try { if (localStorage.getItem("carelog-unit") === "metric") unit = "metric"; } 
 const LB = 0.45359237, INCH = 2.54, MONTH_MS = 30.4375 * 864e5;
 const METRIC = {
   h: { key: "cm", name: "Height", us: "in", metric: "cm", per: INCH, lo: 40, hi: 230, than: "taller" },
-  w: { key: "kg", name: "Weight", us: "lb", metric: "kg", per: LB, lo: 2, hi: 200, than: "heavier" }
+  w: { key: "kg", name: "Weight", us: "lb", metric: "kg", per: LB, lo: 2, hi: 120, than: "heavier" }
 };
 const inUnit = (k, v) => unit === "us" ? v / METRIC[k].per : v;
 const unitOf = k => METRIC[k][unit];
@@ -1483,7 +1508,10 @@ function drawChart(k, pts) {
   if (!W) return;
   const L = 36, R = 40, T = 22, B = 28, last = pts[pts.length - 1];
   const projected = last.z != null;
-  const t0 = Math.min(pts[0].t, last.t - 4 * MONTH_MS), t1 = last.t + (projected ? 12 : 1) * MONTH_MS;
+  // Look ahead about as far as the history reaches back (3 to 12 months),
+  // so a few weeks of readings aren't squeezed into one spot.
+  const ahead = projected ? Math.min(12, Math.max(3, (last.t - pts[0].t) / MONTH_MS)) : 1;
+  const t0 = Math.min(pts[0].t - 0.2 * MONTH_MS, last.t - MONTH_MS), t1 = last.t + ahead * MONTH_MS;
   const curve = z => {
     const out = [];
     for (let i = 0; i <= 24; i++) {
@@ -1495,7 +1523,7 @@ function drawChart(k, pts) {
   const band = projected ? { lo: curve(-1.881), mid: curve(0), hi: curve(1.881) } : null;
   const future = [];
   if (projected) for (let i = 0; i <= 12; i++) {
-    const t = last.t + i * MONTH_MS, v = valueAt(k, last.z, ageMonths(t));
+    const t = last.t + ahead * i / 12 * MONTH_MS, v = valueAt(k, last.z, ageMonths(t));
     if (v) future.push({ t, v: inUnit(k, v) });
   }
   const mine = pts.map(p => ({ t: p.t, v: inUnit(k, p.v) }));
@@ -1518,7 +1546,13 @@ function drawChart(k, pts) {
     });
   }
   // Age ticks when the birthday is known, otherwise the first and last dates
-  if (birthday()) {
+  if ((t1 - t0) / MONTH_MS < 8 && projected) {
+    const a = new Date(t0);
+    for (let i = 1; i < 10; i++) {
+      const d = new Date(a.getFullYear(), a.getMonth() + i, 1, 12), px = x(+d);
+      if (px > L + 12 && px < W - R - 4) s += '<text x="' + px + '" y="' + (H - 7) + '" text-anchor="middle">' + d.toLocaleDateString([], { month: "short" }) + " 1</text>";
+    }
+  } else if (birthday()) {
     const b = dayDate(birthday()), every = (t1 - t0) / MONTH_MS > 36 ? 12 : 6;
     for (let m = every; m <= 240; m += every) {
       const t = +new Date(b.getFullYear(), b.getMonth() + m, b.getDate(), 12);
@@ -1531,10 +1565,16 @@ function drawChart(k, pts) {
   }
   if (future.length > 1) s += '<path class="future" d="' + path(future) + '"/>';
   if (mine.length > 1) s += '<path class="mine" d="' + path(mine) + '"/>';
-  mine.forEach((p, i) => {
-    const r = i === mine.length - 1 ? 13 : 9;
-    s += '<circle class="halo" cx="' + x(p.t) + '" cy="' + y(p.v) + '" r="' + r + '"/>' +
-      '<use class="foot" href="#d-foot" x="' + (x(p.t) - r * .8) + '" y="' + (y(p.v) - r * .8) + '" width="' + r * 1.6 + '" height="' + r * 1.6 + '"/>';
+  // Footprints when there's room; once readings crowd, only the newest keeps one
+  const crowded = mine.some((p, i) => i && x(p.t) - x(mine[i - 1].t) < 24);
+  const marks = mine.map((p, i) => {
+    const end = i === mine.length - 1;
+    return { X: x(p.t), Y: y(p.v), r: end ? 13 : 9, foot: end || !crowded };
+  }).reverse();
+  marks.forEach(({ X, Y, r, foot }) => {
+    s += foot
+      ? '<circle class="halo" cx="' + X + '" cy="' + Y + '" r="' + r + '"/><use class="foot" href="#d-foot" x="' + (X - r * .8) + '" y="' + (Y - r * .8) + '" width="' + r * 1.6 + '" height="' + r * 1.6 + '"/>'
+      : '<circle class="dot" cx="' + X + '" cy="' + Y + '" r="3.5"/>';
   });
   svg.innerHTML = s;
 }
@@ -1557,25 +1597,105 @@ $("btn-log-growth").onclick = () => {
   $("growth-date").value = $("growth-date").max = todayStr();
   $("dlg-growth").hidden = false;
 };
+/* Typed number → cm or kg, or null when it can't be right for a child */
+function toMetric(k, raw, isUs) {
+  const M = METRIC[k], v = Number(String(raw).replace(",", ".")) * (isUs ? M.per : 1);
+  return v >= M.lo && v <= M.hi ? Math.round(v * 1000) / 1000 : null;
+}
+const growthText = g => [g.cm && fmtVal("h", g.cm), g.kg && fmtVal("w", g.kg)].filter(Boolean).join(", ");
+function saveGrowth(g) {
+  logEvent("growth", nameOf(identity) + " logged growth: " + growthText(g) + (g.on === todayStr() ? "" : " (measured " + fmtShort(g.on) + ")"),
+    { on: g.on, cm: g.cm || null, kg: g.kg || null, note: g.note || null });
+}
 $("growth-save").onclick = () => {
   const err = m => { $("growth-err").textContent = m; };
-  const out = {};
+  const g = {};
   for (const [k, id] of [["h", "growth-height"], ["w", "growth-weight"]]) {
-    const raw = $(id).value.trim().replace(",", ".");
+    const raw = $(id).value.trim();
     if (!raw) continue;
-    const M = METRIC[k], v = Number(raw) * (unit === "us" ? M.per : 1);
-    if (!(v >= M.lo && v <= M.hi)) return err("That " + M.name.toLowerCase() + " doesn't look right. Enter it in " + (unitOf(k) === "in" ? "inches" : unitOf(k)) + ".");
-    out[M.key] = Math.round(v * 1000) / 1000;
+    const v = toMetric(k, raw, unit === "us");
+    if (!v) return err("That " + METRIC[k].name.toLowerCase() + " doesn't look right. Enter it in " + (unitOf(k) === "in" ? "inches" : unitOf(k)) + ".");
+    g[METRIC[k].key] = v;
   }
-  if (!out.cm && !out.kg) return err("Enter a height, a weight, or both.");
-  const on = $("growth-date").value;
-  if (!on || on > todayStr()) return err("Pick the day he was measured, today or earlier.");
-  if (birthday() && on < birthday()) return err("That date is before his birthday.");
-  const parts = [out.cm && fmtVal("h", out.cm), out.kg && fmtVal("w", out.kg)].filter(Boolean).join(", ");
-  logEvent("growth", nameOf(identity) + " logged growth: " + parts + (on === todayStr() ? "" : " (measured " + fmtShort(on) + ")"),
-    { on, cm: out.cm || null, kg: out.kg || null, note: $("growth-note").value.trim() || null });
+  if (!g.cm && !g.kg) return err("Enter a height, a weight, or both.");
+  g.on = $("growth-date").value;
+  if (!g.on || g.on > todayStr()) return err("Pick the day he was measured, today or earlier.");
+  if (birthday() && g.on < birthday()) return err("That date is before his birthday.");
+  g.note = $("growth-note").value.trim();
+  saveGrowth(g);
   $("dlg-growth").hidden = true;
   showSnack("Growth saved");
+};
+
+/* ── Add several at once ──
+   Reads lines like "Nov 29 - 33.4", "2026-05-15 39.2 in", or "5/2026 39.2 in".
+   A missing year means the most recent such date; a missing day is saved as
+   the 15th (or today, if that is still ahead) with a note saying so. */
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+function parseGrowthLine(line) {
+  const g = { line }, bad = why => ({ line, bad: why });
+  const sep = t => t.replace(/^[\s.,:;=–—-]+/, "");
+  let y, m, d, x, rest;
+  if ((x = /^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(line))) { y = +x[1]; m = +x[2]; d = +x[3]; }
+  else if ((x = /^(\d{1,2})\/(\d{4})(?!\d)/.exec(line))) { m = +x[1]; y = +x[2]; }
+  else if ((x = /^([a-z]{3,9})\.?\s+(\d{4})(?!\d)/i.exec(line))) { m = MONTHS.indexOf(x[1].slice(0, 3).toLowerCase()) + 1; y = +x[2]; }
+  else if ((x = /^([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4})(?!\d))?/i.exec(line))) { m = MONTHS.indexOf(x[1].slice(0, 3).toLowerCase()) + 1; d = +x[2]; y = +x[3] || 0; }
+  else return bad("Start with a date, like Nov 29");
+  rest = sep(line.slice(x[0].length));
+  const today = todayStr(), iso = (yy, dd) => yy + "-" + pad(m) + "-" + pad(dd);
+  if (!d) { g.on = iso(y, 15); if (g.on > today && g.on.slice(0, 7) === today.slice(0, 7)) g.on = today; g.note = "exact day not known"; }
+  else { if (!y) { y = new Date().getFullYear(); if (iso(y, d) > today) y--; } g.on = iso(y, d); }
+  if (!m || dateStr(dayDate(g.on)) !== g.on) return bad("That date doesn't exist");
+  if (g.on > today) return bad("That date is in the future");
+  if (birthday() && g.on < birthday()) return bad("That date is before his birthday");
+  while ((x = /^(\d+(?:[.,]\d+)?)\s*(lbs?|pounds?|kgs?|inches|inch|in|cm|")?(?![\w.])/i.exec(rest))) {
+    const u = (x[2] || METRIC.w[unit]).toLowerCase(), k = /^(in|cm|")/.test(u) ? "h" : "w";
+    if (g[METRIC[k].key]) return bad("Two " + METRIC[k].name.toLowerCase() + "s on one line");
+    const v = toMetric(k, x[1], !/^(kg|cm)/.test(u));
+    if (!v) return bad("That " + METRIC[k].name.toLowerCase() + " doesn't look right");
+    g[METRIC[k].key] = v;
+    rest = sep(rest.slice(x[0].length));
+  }
+  if (!g.cm && !g.kg) return bad("Add a number after the date");
+  if (rest) g.note = rest.slice(0, 200) + (g.note ? " (" + g.note + ")" : "");
+  return g;
+}
+function parseBulk() {
+  const near = (a, b) => (!a && !b) || Math.abs((a || 0) - (b || 0)) < 0.02;
+  const seen = growthList().filter(g => !g.voided);
+  return $("bulk-text").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    const g = parseGrowthLine(l);
+    if (!g.bad) {
+      g.dup = seen.some(o => o.on === g.on && near(o.cm, g.cm) && near(o.kg, g.kg));
+      seen.push(g);
+    }
+    return g;
+  });
+}
+function renderBulk() {
+  const rows = parseBulk(), n = rows.filter(g => !g.bad && !g.dup).length, stuck = rows.some(g => g.bad);
+  $("bulk-preview").innerHTML = rows.map(g => g.bad
+    ? '<div class="bulk-row bad"><span>' + esc(g.line) + "<small>" + g.bad + "</small></span></div>"
+    : '<div class="bulk-row' + (g.dup ? " skip" : "") + '"><span>' + fmtShort(g.on) + (g.dup || g.note ? "<small>" + (g.dup ? "Already logged, will be skipped" : esc(g.note)) + "</small>" : "") + "</span><span>" + growthText(g) + "</span></div>").join("");
+  $("bulk-save").disabled = !n || stuck;
+  $("bulk-save").textContent = n ? "Save " + n : "Save";
+}
+$("bulk-text").addEventListener("input", renderBulk);
+$("btn-growth-bulk").onclick = () => {
+  $("dlg-growth").hidden = true;
+  $("bulk-text").value = "";
+  $("bulk-unit").textContent = unitOf("w");
+  renderBulk();
+  $("dlg-bulk").hidden = false;
+  $("bulk-text").focus();
+};
+$("bulk-save").onclick = () => {
+  if (!ensureIdentity()) return;
+  const rows = parseBulk(), add = rows.filter(g => !g.bad && !g.dup);
+  if (!add.length || rows.some(g => g.bad)) return;
+  $("dlg-bulk").hidden = true;
+  add.forEach(saveGrowth);
+  showSnack(add.length + (add.length === 1 ? " measurement saved" : " measurements saved"));
 };
 
 /* ── Settings ── */
