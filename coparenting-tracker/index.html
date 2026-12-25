@@ -468,6 +468,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
 .chart-key i { width: 18px; height: 0; border-top: 3px solid var(--primary); }
 .chart-key .k-dash { border-top-style: dotted; }
 .chart-key .k-band { height: 12px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--mom-line) 32%, transparent); }
+.adult-val { font-family: "Fredoka","Nunito",sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; }
 .proj { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .proj th { text-align: left; font-weight: 700; }
 .proj thead th { font-size: .8125rem; color: var(--on-surface-variant); padding-bottom: 4px; }
@@ -622,6 +623,7 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
   </div>
   <div id="growth-charts"></div>
   <div class="card" id="growth-next" hidden></div>
+  <div class="card" id="growth-adult" hidden></div>
   <div id="growth-list"></div>
   <p class="fairness-note" id="growth-source" hidden>Percentiles use the CDC growth charts for boys. Home measurements can be a little off, so go by his doctor's numbers for anything medical.</p>
 </main>
@@ -848,6 +850,11 @@ body.locked .view, body.locked .nav-bar, body.locked .fab, body.locked #btn-sett
     <h2>Settings</h2>
     <div class="field"><label for="set-child">Child's name</label><input type="text" id="set-child"></div>
     <div class="field"><label for="set-bday">Child's birthday (for growth percentiles)</label><input type="date" id="set-bday"></div>
+    <div class="two">
+      <div class="field"><label for="set-ha" id="set-ha-label">Mom's height</label><input type="text" id="set-ha" autocomplete="off" placeholder="168 cm"></div>
+      <div class="field"><label for="set-hb" id="set-hb-label">Dad's height</label><input type="text" id="set-hb" autocomplete="off" placeholder="6'0&quot;"></div>
+    </div>
+    <p class="dlg-body" style="font-size:.8125rem;margin:-6px 0 14px">Parent heights are optional. They sharpen the adult height estimate.</p>
     <div class="field"><label for="set-a">Parent 1 name</label><input type="text" id="set-a"></div>
     <div class="field"><label for="set-b">Parent 2 name</label><input type="text" id="set-b"></div>
     <p class="dlg-body" id="settings-identity-line"></p>
@@ -1436,6 +1443,37 @@ function series(k) {
     return { ...p, t: +dayDate(p.on), age, z: age == null ? null : zScore(k, p.v, age) };
   });
 }
+/* Adult height. Two estimates, averaged when both exist:
+   - his growth: mean percentile over the last 18 months, pulled a quarter of
+     the way to average (early height only partly carries through to adulthood)
+   - parents: mid-parental height for boys, (mom + dad + 5 in) / 2 */
+const ADULT_RANGE_CM = 3 * INCH;
+function parentCm() { return (data.settings && data.settings.parentCm) || {}; }
+function adultHeight() {
+  const pts = series("h").filter(p => p.z != null), last = pts[pts.length - 1];
+  if (!last || last.age > 16 * 12) return null;
+  const recent = pts.filter(p => last.t - p.t <= 18 * MONTH_MS);
+  const growth = valueAt("h", 0.75 * recent.reduce((t, p) => t + p.z, 0) / recent.length, 240);
+  const c = parentCm(), parents = c.A && c.B ? (c.A + c.B + 5 * INCH) / 2 : null;
+  return { growth, parents, best: parents ? (growth + parents) / 2 : growth };
+}
+function tallText(cm) {
+  if (unit === "metric") return Math.round(cm) + " cm";
+  const t = Math.round(cm / INCH);
+  return Math.floor(t / 12) + "′" + (t % 12) + "″";
+}
+/* Adult height as typed: 183, 183 cm, 1.83 m, 6'0", 6 ft 1, 72 in. null = unreadable */
+function parseTall(raw) {
+  const t = raw.trim().toLowerCase().replace(",", ".").replace(/[′’]/g, "'").replace(/[″”]/g, '"');
+  let x, cm = NaN;
+  if ((x = /^(\d)\s*(?:'|ft|feet|foot)\s*(?:(\d{1,2}(?:\.\d+)?)\s*(?:"|''|in|inches)?)?$/.exec(t))) cm = (+x[1] * 12 + +(x[2] || 0)) * INCH;
+  else if ((x = /^(\d+(?:\.\d+)?)\s*(cm|m|in|inches|")?$/.exec(t))) {
+    const v = +x[1], u = x[2] || (v < 3 ? "m" : v < 100 ? "in" : "cm");
+    cm = u === "cm" ? v : u === "m" ? v * 100 : v * INCH;
+  }
+  return cm >= 120 && cm <= 230 ? Math.round(cm * 10) / 10 : null;
+}
+
 /* Next two birthdays, if he stays on the percentile of his latest measurement */
 function upcomingBirthdays() {
   const b = dayDate(birthday()), out = [];
@@ -1486,6 +1524,21 @@ function renderGrowth() {
       '<table class="proj"><thead><tr><th></th><th>Height</th><th>Weight</th></tr></thead><tbody>' +
       next.map(b => "<tr><th>Turning " + b.n + "<small>" + b.d.toLocaleDateString([], { month: "short", year: "numeric" }) + "</small></th><td>" +
         proj("h", b.d) + "</td><td>" + proj("w", b.d) + "</td></tr>").join("") + "</tbody></table>";
+  }
+
+  const adult = adultHeight();
+  $("growth-adult").hidden = !adult;
+  if (adult) {
+    const row = (name, how, v) => "<tr><th>" + name + "<small>" + how + "</small></th><td>" + v + "</td></tr>";
+    $("growth-adult").innerHTML = "<h2>Adult height</h2>" +
+      '<div class="adult-val">About ' + tallText(adult.best) + "</div>" +
+      '<p class="gp-note" style="margin-top:0">Most likely between ' + tallText(adult.best - ADULT_RANGE_CM) + " and " + tallText(adult.best + ADULT_RANGE_CM) + "</p>" +
+      '<table class="proj"><tbody>' +
+      row("His growth", "his percentile so far, eased toward average", tallText(adult.growth)) +
+      row("Parents' heights", adult.parents ? "the usual formula for boys" : "not added yet", adult.parents ? tallText(adult.parents) : "—") + "</tbody></table>" +
+      (adult.parents ? "" : '<button class="btn tonal" id="btn-add-heights">Add parent heights</button>') +
+      '<p class="gp-note" style="margin:8px 0 0">A rough guess, not a medical prediction. It gets better as he grows.</p>';
+    if (!adult.parents) $("btn-add-heights").onclick = () => $("btn-settings").click();
   }
 
   const list = growthList();
@@ -1704,6 +1757,11 @@ $("btn-settings").onclick = () => {
   $("set-child").value = childName();
   $("set-bday").value = birthday();
   $("set-bday").max = todayStr();
+  [["A", "set-ha"], ["B", "set-hb"]].forEach(([who, id]) => {
+    const cm = parentCm()[who];
+    $(id).value = cm ? num1(cm) + " cm" : "";
+    $(id + "-label").textContent = n[who] + "'s height";
+  });
   $("set-a").value = n.A; $("set-b").value = n.B;
   const email = store.authApi && store.authApi.email();
   $("settings-identity-line").textContent = identity
@@ -1721,8 +1779,16 @@ $("settings-save").onclick = () => {
   const B = $("set-b").value.trim() || "Dad";
   const child = $("set-child").value.trim();
   const bday = $("set-bday").value;
-  if (A !== n.A || B !== n.B || child !== oldChild || bday !== birthday()) {
-    store.set("settings", { names: { A, B }, child: child || null, birthday: bday || null });
+  const tall = {};
+  for (const [who, id] of [["A", "set-ha"], ["B", "set-hb"]]) {
+    const raw = $(id).value.trim();
+    if (raw && !(tall[who] = parseTall(raw))) { showSnack("Couldn't read that height. Try 183 cm or 6'0\""); return; }
+  }
+  const oldTall = parentCm();
+  if (A !== n.A || B !== n.B || child !== oldChild || bday !== birthday() ||
+      (tall.A || 0) !== (oldTall.A || 0) || (tall.B || 0) !== (oldTall.B || 0)) {
+    store.set("settings", { names: { A, B }, child: child || null, birthday: bday || null,
+      parentCm: { A: tall.A || null, B: tall.B || null } });
     if (identity) logEvent("settings", nameOf(identity) + " updated names/settings");
   }
   $("dlg-settings").hidden = true;

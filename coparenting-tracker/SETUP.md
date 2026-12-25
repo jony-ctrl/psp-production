@@ -7,7 +7,8 @@ A transparent co-parenting tracker for both parents:
 - **Requests** — swaps, supplies, pickups, with acknowledge/done statuses
 - **Growth** — height and weight log with trend charts, CDC percentiles
   for boys, and projections for the next two birthdays; a whole list
-  can be pasted in at once
+  can be pasted in at once. Adding both parents' heights in Settings sharpens the adult height
+  estimate
 - **History** — a permanent, append-only feed of everything both parents do
 
 ## Design principles (read this first)
